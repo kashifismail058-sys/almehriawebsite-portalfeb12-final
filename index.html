@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AL-Mehria Computer Academy</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Montserrat:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&family=Raleway:wght@400;700&family=Oswald:wght@400;700&family=Nunito:wght@400;700&family=Quicksand:wght@400;700&family=Lateef:wght@400;700&family=Almarai:wght@400;700&family=Changa:wght@400;700&family=El+Messiri:wght@400;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--current-font:'Poppins',sans-serif}
+body{font-family:var(--current-font);margin:0;padding:0}
+.font-poppins{font-family:Poppins,sans-serif!important}.font-roboto{font-family:Roboto,sans-serif!important}
+.font-opensans{font-family:'Open Sans',sans-serif!important}.font-montserrat{font-family:Montserrat,sans-serif!important}
+.font-nastaliq{font-family:'Noto Nastaliq Urdu',serif!important}.font-amiri{font-family:Amiri,serif!important}
+.font-scheherazade{font-family:'Scheherazade New',serif!important}.font-cairo{font-family:Cairo,sans-serif!important}
+.font-tajawal{font-family:Tajawal,sans-serif!important}.font-playfair{font-family:'Playfair Display',serif!important}
+.font-merriweather{font-family:Merriweather,serif!important}.font-raleway{font-family:Raleway,sans-serif!important}
+.font-oswald{font-family:Oswald,sans-serif!important}.font-nunito{font-family:Nunito,sans-serif!important}
+.font-quicksand{font-family:Quicksand,sans-serif!important}.font-lateef{font-family:Lateef,serif!important}
+.font-almarai{font-family:Almarai,sans-serif!important}.font-changa{font-family:Changa,sans-serif!important}
+.font-elmessiri{font-family:'El Messiri',sans-serif!important}.font-reem{font-family:'Reem Kufi',sans-serif!important}
+.urdu-text{font-family:'Noto Nastaliq Urdu',serif;direction:rtl}.rtl{direction:rtl;text-align:right}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.animate-marquee{animation:marquee var(--speed,20s) linear infinite}
+.animate-pulse-custom{animation:pulse 2s infinite}.animate-blink{animation:blink 1s infinite}
+.video-container{background:linear-gradient(135deg,#0f172a,#1d4ed8,#7c3aed,#f97316);background-size:400% 400%;animation:videoGradient 8s ease infinite}
+@keyframes videoGradient{0%{background-position:0 0}25%{background-position:100% 0}50%{background-position:100% 100%}75%{background-position:0 100%}100%{background-position:0 0}}
+.header-animated{background:linear-gradient(180deg,#000,#7f1d1d,#b91c1c,#f97316,#eab308,#16a34a,#1d4ed8,#4f46e5);background-size:400% 400%;animation:headerGradient 16s ease-in-out infinite}
+@keyframes headerGradient{0%{background-position:50% 0}25%{background-position:0 50%}50%{background-position:50% 100%}75%{background-position:100% 50%}100%{background-position:50% 0}}
+.rainbow-bg{background:linear-gradient(90deg,#ff6b6b,#feca57,#48dbfb,#ff9ff3,#54a0ff,#5f27cd);background-size:200%;animation:rainbow 3s linear infinite}
+@keyframes rainbow{0%{background-position:0 50%}100%{background-position:200% 50%}}
+.tri-color-marquee{background:linear-gradient(90deg,#000,#b91c1c,#2563eb);background-size:300% 100%;animation:triColorBg 6s linear infinite}
+.tri-color-marquee-text{animation:triColorText 4s linear infinite}
+@keyframes triColorBg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes triColorText{0%{color:#fff}33%{color:#facc15}66%{color:#a5b4fc}100%{color:#fff}}
+.video-overlay-mode{position:fixed!important;top:0;left:0;right:0;bottom:0;width:100vw!important;height:100vh!important;z-index:9999;background:#000;display:flex!important;flex-direction:column!important}
+.video-overlay-mode .video-inner{flex:1;padding-top:0!important}
+.video-overlay-mode .video-inner iframe,.video-overlay-mode .video-inner video{position:relative!important;width:100%!important;height:100%!important}
+.modal{backdrop-filter:blur(5px)}
+#signatureCanvas{touch-action:none}
+.diploma-template{border:20px solid;padding:40px;min-height:500px;position:relative;overflow:hidden}
+.diploma-gold{border-color:#d4af37;background:linear-gradient(135deg,#fffef0,#fff8dc)}
+.diploma-blue{border-color:#1e3a8a;background:linear-gradient(135deg,#eff6ff,#dbeafe)}
+.diploma-green{border-color:#166534;background:linear-gradient(135deg,#f0fdf4,#dcfce7)}
+.diploma-red{border-color:#991b1b;background:linear-gradient(135deg,#fef2f2,#fee2e2)}
+.diploma-purple{border-color:#6b21a8;background:linear-gradient(135deg,#faf5ff,#f3e8ff)}
+.diploma-urdu{border-color:#065f46;background:linear-gradient(135deg,#ecfdf5,#d1fae5);direction:rtl}
+.diploma-custom{border-color:#d4af37;background-size:cover!important;background-position:center!important}
+.super-announce-bar{background:linear-gradient(90deg,#dc2626,#ea580c,#d97706,#dc2626);background-size:300% 100%;animation:superAnnounceBg 4s linear infinite}
+@keyframes superAnnounceBg{0%{background-position:0 50%}100%{background-position:300% 50%}}
+.deploy-box{background:linear-gradient(135deg,#0f172a,#1e1b4b,#312e81);border:3px solid #6366f1}
+.live-pulse{animation:livePulse 2s infinite}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 15px rgba(239,68,68,0)}}
+.speaker-active{animation:speakerPulse 1s infinite}
+@keyframes speakerPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.reg-border{background:linear-gradient(120deg,#000,#7f1d1d,#b91c1c,#f97316,#eab308,#16a34a,#1d4ed8,#4f46e5);background-size:300% 300%;animation:regBorderGradient 14s ease-in-out infinite}
+@keyframes regBorderGradient{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes marquee-up{0%{transform:translateY(100%)}100%{transform:translateY(-100%)}}
+@keyframes marquee-down{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+.animate-marquee-up{animation:marquee-up 15s linear infinite}
+.animate-marquee-down{animation:marquee-down 15s linear infinite}
+#registrationForm label{font-size:.95rem}
+#registrationForm input[type=tel],#registrationForm input[type=text],#registrationForm select{padding:.9rem;font-size:1.05rem}
+#registrationForm button[type=submit]{font-size:1.25rem;padding:1.1rem}
+.admin-section{transition:all .3s}.admin-section:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.idcard-front{background:linear-gradient(135deg,#0c1445,#1a237e,#283593);border-radius:16px;padding:20px;color:white;width:340px;min-height:220px;position:relative;overflow:hidden}
+.idcard-front::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(255,255,255,.05);border-radius:50%}
+.idcard-front::after{content:'';position:absolute;bottom:-40px;left:-40px;width:150px;height:150px;background:rgba(255,255,255,.03);border-radius:50%}
+.fee-paid{background:linear-gradient(135deg,#dcfce7,#bbf7d0);border:2px solid #16a34a;color:#166534}
+.fee-unpaid{background:linear-gradient(135deg,#fee2e2,#fecaca);border:2px solid #dc2626;color:#991b1b}
+.guide-section{max-height:400px;overflow-y:auto;direction:rtl;text-align:right;font-family:'Noto Nastaliq Urdu',serif}
+.guide-section::-webkit-scrollbar{width:6px}.guide-section::-webkit-scrollbar-thumb{background:#6366f1;border-radius:3px}
+.guide-tab{cursor:pointer;transition:all .2s}.guide-tab:hover{transform:scale(1.02)}.guide-tab.active{ring:4px solid white}
+</style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<div id="fbLiveIndicator" class="hidden fixed top-2 right-2 z-[200] bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold animate-pulse-custom">🔥 Firebase LIVE</div>
+<button id="globalSpeakerBtn" onclick="openGlobalSpeaker()" class="hidden fixed top-2 left-2 z-[200] bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-purple-700 shadow-xl">🔊 Speak to All</button>
+
+<div id="passwordModal" class="modal fixed inset-0 bg-black/70 z-[200] hidden items-center justify-center">
+<div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl">
+<div class="text-center mb-6"><div class="text-6xl mb-3">🔐</div><h2 class="text-2xl font-bold">Admin Login</h2></div>
+<input type="password" id="adminPasswordInput" placeholder="••••" class="w-full px-4 py-3 border-2 rounded-xl text-center text-2xl tracking-widest mb-4" onkeypress="if(event.key==='Enter')checkPassword()">
+<button onclick="checkPassword()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold">🔓 Login</button>
+<p id="passwordError" class="text-red-500 text-center mt-3 hidden">❌ Ghalat Password!</p>
+</div></div>
+
+<div id="globalSpeakerModal" class="modal fixed inset-0 bg-black/80 z-[210] hidden items-center justify-center p-4">
+<div class="bg-white rounded-3xl max-w-lg w-full mx-auto shadow-2xl overflow-hidden">
+<div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-6 text-center">
+<div class="text-6xl mb-2 speaker-active">🔊</div><h2 class="text-2xl font-bold">Global Speaker</h2></div>
+<div class="p-6 space-y-4">
+<div class="flex gap-2"><textarea id="globalSpeakText" rows="3" class="flex-1 px-4 py-3 border-2 rounded-xl text-lg" placeholder="Message..."></textarea>
+<div class="flex flex-col gap-1"><button onclick="startVoice('globalSpeakText','en-US')" class="bg-blue-500 text-white px-3 py-2 rounded-xl font-bold">🎤EN</button>
+<button onclick="startVoice('globalSpeakText','ur-PK')" class="bg-green-500 text-white px-3 py-2 rounded-xl font-bold">🎤UR</button></div></div>
+<div class="grid grid-cols-2 gap-3">
+<div><label class="block text-xs font-bold mb-1">🗣️ Voice</label>
+<select id="globalSpeakLang" class="w-full px-3 py-2 border-2 rounded-xl"><option value="ur-PK">🇵🇰 Urdu</option><option value="en-US">🇬🇧 English</option><option value="hi-IN">🇮🇳 Hindi</option></select></div>
+<div><label class="block text-xs font-bold mb-1">🔁 Repeat</label>
+<select id="globalSpeakRepeat" class="w-full px-3 py-2 border-2 rounded-xl"><option value="0">No</option><option value="2">2 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="30">30 min</option></select></div></div>
+<button onclick="sendGlobalSpeak()" class="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-4 rounded-xl font-bold text-xl">🔊 SPEAK NOW</button>
+<button onclick="stopGlobalSpeak()" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold">⏹️ Stop</button>
+<button onclick="closeGlobalSpeaker()" class="w-full bg-gray-200 py-3 rounded-xl font-bold">✕ Close</button>
+</div></div></div>
+
+<div id="broadcastBar" class="hidden bg-red-600 text-white py-3 px-4 animate-pulse-custom">
+<div class="container mx-auto flex items-center justify-center gap-3">
+<span class="w-3 h-3 bg-white rounded-full animate-blink"></span><span class="font-bold">🔴 LIVE:</span>
+<span id="broadcastText" class="font-bold"></span></div></div>
+
+<div class="bg-gray-800 text-white py-2 px-4">
+<div class="container mx-auto flex justify-between items-center"><span class="text-sm">🌐</span>
+<div class="flex gap-2"><button onclick="setLanguage('en')" id="btnEN" class="px-4 py-1 rounded-full text-sm font-bold bg-blue-600">🇬🇧 EN</button>
+<button onclick="setLanguage('ur')" id="btnUR" class="px-4 py-1 rounded-full text-sm font-bold bg-gray-600 urdu-text">🇵🇰 اردو</button></div></div></div>
+
+<div class="bg-yellow-50 border-b border-yellow-200 text-xs"><div class="container mx-auto px-4 py-1 flex items-center justify-between gap-2">
+<span class="font-semibold text-yellow-700">🎯 Group</span>
+<div class="flex items-center gap-2"><input id="viewerGroupInput" placeholder="ALL" class="w-32 px-2 py-1 border border-yellow-300 rounded text-xs">
+<button onclick="saveViewerGroup()" class="px-3 py-1 bg-yellow-500 text-white rounded font-bold text-xs">Save</button></div>
+<span id="viewerGroupStatus" class="text-xs text-yellow-700">All</span></div></div>
+
+<div id="superAnnounceBar" class="hidden super-announce-bar text-white py-4 px-4 shadow-lg">
+<div class="container mx-auto flex items-center justify-between gap-3">
+<div class="flex items-center gap-2"><span class="text-3xl">📢</span>
+<button onclick="toggleSuperSpeaker()" id="superSpeakerBtn" class="bg-white/20 hover:bg-white/40 rounded-full px-4 py-2 text-sm font-bold">🔊</button></div>
+<div class="flex-1 text-center"><p id="superAnnounceText" class="text-lg sm:text-xl md:text-2xl font-bold"></p>
+<p id="superAnnounceTimer" class="text-xs text-white/70 mt-1"></p></div>
+<span id="superAnnounceRepeatIcon" class="hidden text-2xl speaker-active">🔊</span></div></div>
+
+<div id="superAnnounceAboveVideo" class="hidden"></div>
+<div id="superAnnounceHero" class="hidden"></div>
+
+<div id="customerFeedTop"></div>
+
+<!-- NOTICE BOARD -->
+<div class="bg-gradient-to-r from-amber-600 to-orange-600 shadow-lg">
+<div class="container mx-auto px-4">
+<button onclick="toggleNoticeBoard()" class="w-full py-3 flex items-center justify-between text-white font-bold">
+<div class="flex items-center gap-2"><span class="text-2xl">📋</span><span class="text-lg">Notice Board / نوٹس بورڈ</span>
+<span id="noticeBadge" class="hidden bg-red-500 text-white text-xs px-2 py-0.5 rounded-full animate-pulse-custom">NEW</span></div>
+<span id="noticeToggleIcon" class="text-2xl">▼</span></button>
+<div id="noticeBoardContent" class="hidden pb-4">
+<div id="noticeList" class="space-y-2 max-h-[400px] overflow-y-auto pr-2"></div>
+<div id="noNotices" class="text-center text-white/70 py-6"><p class="text-4xl mb-2">📋</p><p>کوئی نوٹس نہیں — No notices yet</p></div>
+</div></div></div>
+
+<!-- AI BROWSER -->
+<div class="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 shadow-lg">
+<div class="container mx-auto px-4">
+<button onclick="toggleAIBrowser()" class="w-full py-3 flex items-center justify-between text-white font-bold">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-xl flex items-center justify-center text-xl shadow-lg">🌐</div>
+<div><span class="text-lg">AL-Mehria AI Smart Browser</span><p class="text-[10px] text-purple-300 font-normal">المہریہ اے آئی سمارٹ براؤزر — Search, YouTube, Books</p></div></div>
+<span id="browserToggleIcon" class="text-2xl">▼</span></button>
+<div id="aiBrowserContent" class="hidden pb-4">
+<div class="flex gap-2 mb-3">
+<input id="browserSearchInput" placeholder="🔍 Search anything..." class="flex-1 px-4 py-3 rounded-xl text-lg border-2 border-purple-400 bg-white/10 text-white placeholder-white/50" onkeypress="if(event.key==='Enter')browserSearch()">
+<button onclick="startVoice('browserSearchInput','en-US')" class="bg-blue-500 text-white px-3 rounded-xl">🎤EN</button>
+<button onclick="startVoice('browserSearchInput','ur-PK')" class="bg-green-500 text-white px-3 rounded-xl">🎤UR</button>
+<button onclick="browserSearch()" class="bg-cyan-500 text-white px-6 rounded-xl font-bold">🔍</button></div>
+<div class="flex flex-wrap gap-2 mb-3">
+<button onclick="browserQuickSearch('computer course book PDF')" class="bg-blue-600/60 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-blue-500">📚 Computer Books</button>
+<button onclick="browserQuickSearch('graphic design tutorial PDF')" class="bg-purple-600/60 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-purple-500">🎨 Design</button>
+<button onclick="browserQuickSearch('web development HTML CSS JavaScript')" class="bg-green-600/60 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-green-500">🌐 Web Dev</button>
+<button onclick="browserQuickSearch('artificial intelligence tutorial')" class="bg-red-600/60 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-red-500">🤖 AI</button>
+<button onclick="browserQuickSearch('computer book Urdu PDF')" class="bg-emerald-600/60 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-emerald-500">📖 Urdu</button>
+<button onclick="browserQuickSearch('MS Office tutorial')" class="bg-orange-600/60 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-orange-500">📊 MS Office</button>
+<button onclick="browserQuickSearch('Python programming tutorial')" class="bg-yellow-600/60 text-white px-3 py-1.5 rounded-full text-xs font-bold hover:bg-yellow-500">🐍 Python</button>
+</div>
+<div class="flex gap-1 mb-3">
+<button onclick="switchBrowserTab('search')" id="browserTabSearch" class="flex-1 py-2 rounded-t-xl font-bold text-sm bg-blue-600 text-white">🔍 Search</button>
+<button onclick="switchBrowserTab('youtube')" id="browserTabYT" class="flex-1 py-2 rounded-t-xl font-bold text-sm bg-white/20 text-white/70">▶️ YouTube (Ad-Free)</button>
+<button onclick="switchBrowserTab('browse')" id="browserTabBrowse" class="flex-1 py-2 rounded-t-xl font-bold text-sm bg-white/20 text-white/70">🌐 Browse</button></div>
+<div class="bg-white/5 rounded-b-xl rounded-tr-xl border border-white/20 overflow-hidden">
+<div class="flex items-center gap-2 bg-black/30 px-3 py-2 border-b border-white/10">
+<div class="flex gap-1"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
+<span id="browserTitle" class="flex-1 text-xs text-white/60 truncate">AL-Mehria AI Smart Browser</span>
+<button onclick="browserRefresh()" class="text-white/60 hover:text-white text-sm">🔄</button>
+<button onclick="browserOpenNew()" class="text-white/60 hover:text-white text-sm">🔗</button></div>
+<div id="browserSearchPanel" class="p-2"><iframe id="browserFrame" class="w-full rounded-lg bg-white" style="height:450px" src="about:blank"></iframe></div>
+<div id="browserYTPanel" class="hidden p-3">
+<div class="flex gap-2 mb-3"><input id="ytSearchInput" placeholder="🔍 YouTube search..." class="flex-1 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm" onkeypress="if(event.key==='Enter')ytSearch()">
+<button onclick="ytSearch()" class="bg-red-600 text-white px-4 rounded-lg font-bold text-sm">▶️ Search</button></div>
+<div class="flex flex-wrap gap-1 mb-3">
+<button onclick="ytQuickSearch('MS Word tutorial urdu')" class="bg-blue-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">📝 Word</button>
+<button onclick="ytQuickSearch('MS Excel tutorial urdu')" class="bg-green-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">📊 Excel</button>
+<button onclick="ytQuickSearch('PowerPoint tutorial')" class="bg-orange-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">📽️ PPT</button>
+<button onclick="ytQuickSearch('HTML CSS tutorial')" class="bg-purple-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">🌐 HTML</button>
+<button onclick="ytQuickSearch('JavaScript tutorial')" class="bg-yellow-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">⚡ JS</button>
+<button onclick="ytQuickSearch('Photoshop tutorial urdu')" class="bg-cyan-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">🎨 PS</button>
+<button onclick="ytQuickSearch('Python programming')" class="bg-indigo-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">🐍 Python</button>
+<button onclick="ytQuickSearch('computer hardware repair')" class="bg-gray-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">🔧 HW</button>
+<button onclick="ytQuickSearch('Inpage tutorial urdu')" class="bg-emerald-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">📰 Inpage</button>
+<button onclick="ytQuickSearch('graphic design tutorial')" class="bg-pink-600/50 text-white px-2 py-1 rounded-full text-[10px] font-bold">🖼️ Graphics</button></div>
+<div id="ytResults" class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3"></div>
+<div class="flex items-center gap-2 mb-2"><span class="text-xs text-green-400 font-bold">✅ Ad-Free Player</span></div>
+<iframe id="ytPlayer" class="w-full rounded-xl bg-black" style="height:350px" src="about:blank" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
+<div id="browserBrowsePanel" class="hidden p-2">
+<div class="flex gap-2 mb-2"><input id="browseUrlInput" placeholder="https://..." class="flex-1 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm" onkeypress="if(event.key==='Enter')browseUrl()">
+<button onclick="browseUrl()" class="bg-indigo-500 text-white px-4 rounded-lg font-bold text-sm">🌐 Go</button></div>
+<iframe id="browseFrame" class="w-full rounded-lg bg-white" style="height:450px" src="about:blank"></iframe></div>
+</div></div></div></div>
+
+<header id="mainHeader" class="header-animated text-white py-6">
+<div id="superAnnounceHeaderCenter" class="hidden"></div>
+<div class="container mx-auto px-4">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-4"><div class="text-6xl">💻</div>
+<div class="text-center md:text-left"><h1 id="academyName" class="text-3xl md:text-4xl font-bold">AL-Mehria Computer Academy</h1>
+<p id="academyTagline" class="text-blue-200 text-lg">Learn Technology, Build Future</p></div></div>
+<div class="text-center md:text-right bg-white/10 p-4 rounded-xl">
+<p id="instructorName" class="text-xl font-semibold">👨‍🏫 Instructor: Kashif Ismail</p>
+<p id="phoneNumber" class="text-2xl font-bold">📞 03027822058</p>
+<p id="addressText" class="text-blue-200">📍 Makhdoompur Pahoran</p></div></div></div></header>
+
+<div id="topPromoBar" class="tri-color-marquee text-white py-4 overflow-hidden">
+<div id="topPromoInner" class="animate-marquee whitespace-nowrap inline-block" style="--speed:18s">
+<span class="mx-8 font-bold tri-color-marquee-text text-base sm:text-lg md:text-xl" id="topPromoText1">🎓 AL-Mehria Computer Academy | المہریہ کمپیوٹر اکیڈمی | 📞 03027822058</span>
+<span class="mx-8 font-bold tri-color-marquee-text text-base sm:text-lg md:text-xl" id="topPromoText2">🎓 Admissions Open | داخلے جاری ہیں</span></div></div>
+
+<div id="marqueeContainer1"></div>
+
+<div id="ramadanToggleBar" class="bg-gradient-to-r from-emerald-800 to-teal-800 py-3 px-4">
+<div class="container mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2"><span class="text-2xl">🌙</span><span class="text-white font-bold text-sm sm:text-base">رمضان المبارک 2026</span></div>
+<button onclick="toggleRamadanCalendar()" id="ramadanToggleBtn" class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2">
+<span id="ramadanToggleIcon">👁️</span><span id="ramadanToggleText">Show Calendar</span></button></div></div>
+
+<section id="ramadanSection" class="bg-gradient-to-br from-emerald-900 via-teal-900 to-green-900 py-6 relative overflow-hidden hidden">
+<div class="container mx-auto px-4 relative z-10">
+<div class="text-center mb-6"><h2 class="text-4xl md:text-5xl font-bold text-yellow-400 mb-1">🌙 رمضان المبارک 2026 🌙</h2>
+<p class="text-emerald-200 text-xl urdu-text mt-2">سحری و افطاری کیلنڈر</p></div>
+<div id="ramadanTodayBox" class="bg-gradient-to-r from-yellow-500/20 via-amber-500/30 to-yellow-500/20 rounded-2xl p-4 mb-4 border border-yellow-500/30 text-center">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-white/10 rounded-xl p-3"><p class="text-yellow-400 text-xs font-bold">📅 آج</p><p id="ramadanTodayDate" class="text-white font-bold text-lg">--</p><p id="ramadanTodayRoza" class="text-emerald-300 font-bold text-sm">--</p></div>
+<div class="bg-white/10 rounded-xl p-3"><p class="text-yellow-400 text-xs font-bold">🌅 سحری</p><p id="ramadanTodaySehri" class="text-white font-bold text-2xl">--:--</p></div>
+<div class="bg-white/10 rounded-xl p-3"><p class="text-yellow-400 text-xs font-bold">🌇 افطاری</p><p id="ramadanTodayIftar" class="text-white font-bold text-2xl">--:--</p></div>
+<div class="bg-white/10 rounded-xl p-3"><p class="text-yellow-400 text-xs font-bold">⏱️ روزہ</p><p id="ramadanTodayHours" class="text-white font-bold text-2xl">--</p></div></div></div>
+<div class="bg-white/10 rounded-2xl p-4 mb-4 border border-emerald-500/30">
+<h3 class="text-yellow-300 font-bold text-center text-lg mb-3 urdu-text">🕌 نماز کے اوقات</h3>
+<div class="grid grid-cols-3 md:grid-cols-6 gap-2">
+<div class="bg-indigo-900/60 rounded-xl p-3 text-center"><p class="text-indigo-300 text-xs font-bold">فجر</p><p class="text-white font-bold text-lg" id="namazFajr">5:00</p></div>
+<div class="bg-yellow-800/60 rounded-xl p-3 text-center"><p class="text-yellow-300 text-xs font-bold">طلوع</p><p class="text-white font-bold text-lg" id="namazSunrise">6:20</p></div>
+<div class="bg-orange-800/60 rounded-xl p-3 text-center"><p class="text-orange-300 text-xs font-bold">ظہر</p><p class="text-white font-bold text-lg" id="namazZuhr">12:15</p></div>
+<div class="bg-amber-800/60 rounded-xl p-3 text-center"><p class="text-amber-300 text-xs font-bold">عصر</p><p class="text-white font-bold text-lg" id="namazAsr">3:45</p></div>
+<div class="bg-red-900/60 rounded-xl p-3 text-center"><p class="text-red-300 text-xs font-bold">مغرب</p><p class="text-white font-bold text-lg" id="namazMaghrib">6:10</p></div>
+<div class="bg-purple-900/60 rounded-xl p-3 text-center"><p class="text-purple-300 text-xs font-bold">عشاء</p><p class="text-white font-bold text-lg" id="namazIsha">7:40</p></div></div></div>
+<div class="bg-white/10 rounded-2xl overflow-hidden border border-emerald-500/30">
+<div class="bg-emerald-700 py-3 px-4"><h3 class="text-yellow-300 font-bold text-center text-lg urdu-text">📅 مکمل رمضان کیلنڈر</h3></div>
+<div class="overflow-x-auto"><table class="w-full text-sm text-center">
+<thead class="bg-emerald-800/80 text-yellow-300 sticky top-0"><tr><th class="p-2 text-xs">روزہ</th><th class="p-2 text-xs">تاریخ</th><th class="p-2 text-xs">دن</th><th class="p-2 text-xs">سحری</th><th class="p-2 text-xs">افطاری</th><th class="p-2 text-xs">گھنٹے</th></tr></thead>
+<tbody id="ramadanTableBody" class="text-white"></tbody></table></div></div>
+<div class="mt-4 bg-white/10 rounded-2xl p-4 border border-yellow-500/30">
+<div class="grid md:grid-cols-2 gap-4">
+<div class="text-center"><p class="text-yellow-300 font-bold urdu-text text-lg mb-2">📿 روزے کی نیت</p><p class="text-white urdu-text text-sm bg-white/10 rounded-xl p-3">وَبِصَوْمِ غَدٍ نَوَيْتُ مِنْ شَهْرِ رَمَضَانَ</p></div>
+<div class="text-center"><p class="text-yellow-300 font-bold urdu-text text-lg mb-2">🤲 افطار کی دعا</p><p class="text-white urdu-text text-sm bg-white/10 rounded-xl p-3">اَللّٰهُمَّ اِنِّيْ لَكَ صُمْتُ وَبِكَ اٰمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلٰي رِزْقِكَ اَفْطَرْتُ</p></div></div></div>
+</div></section>
+
+<div id="videoSection" class="bg-gray-900"><div class="container mx-auto px-4 py-2">
+<div id="liveClassBanner" class="hidden mb-4">
+<div class="bg-gradient-to-r from-red-600 via-red-700 to-red-900 rounded-2xl p-4 text-white text-center live-pulse shadow-2xl border-2 border-red-400">
+<div class="flex items-center justify-center gap-3 mb-2"><span class="w-5 h-5 bg-white rounded-full animate-blink"></span>
+<span class="text-2xl sm:text-4xl font-bold">🔴 LIVE CLASS</span></div>
+<p id="liveClassTitle" class="text-lg sm:text-2xl mb-3">Join Now!</p>
+<a id="liveClassLink" href="#" target="_blank" class="inline-flex items-center gap-2 bg-white text-red-600 font-bold px-8 py-3 rounded-full text-lg hover:bg-gray-100 shadow-lg">🎥 JOIN LIVE CLASS</a>
+<button onclick="embedLiveInVideoBox()" class="ml-2 bg-red-500 hover:bg-red-400 text-white font-bold px-6 py-3 rounded-full text-sm shadow-lg">📺 Watch Here</button>
+</div></div>
+<div id="videoMainContainer" class="video-container rounded-2xl shadow-2xl max-w-5xl mx-auto relative group overflow-hidden">
+<button onclick="toggleCustomVideoFullscreen()" class="absolute top-2 right-2 z-50 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full"><span id="videoMaxIcon">⤢</span></button>
+<div id="videoLiveBadge" class="hidden absolute top-2 left-2 z-50 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold animate-pulse-custom flex items-center gap-1">
+<span class="w-2 h-2 bg-white rounded-full animate-blink"></span> LIVE</div>
+<div class="video-inner relative pt-[56.25%] bg-black overflow-hidden">
+<iframe id="videoFrame" class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/ScMzIvxBSi4" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
+<div id="attachedMarquee" class="rainbow-bg text-white py-4 overflow-hidden">
+<div class="animate-marquee whitespace-nowrap inline-block" style="--speed:15s">
+<span id="videoPromoText" class="mx-8 text-xl font-bold">🎓 AL-Mehria Computer Academy — Best Training! 🎓</span>
+<span class="mx-8 text-xl font-bold">🎓 المہریہ کمپیوٹر اکیڈمی — بہترین ٹریننگ! 🎓</span></div></div>
+<div id="videoStatusBar" class="bg-gradient-to-r from-purple-900 to-indigo-900 py-3 px-4 text-center">
+<div class="flex items-center justify-center gap-2"><span class="w-3 h-3 bg-red-500 rounded-full animate-blink"></span>
+<span id="videoStatusText" class="text-white font-bold text-xl">📺 Promotional Video</span></div></div></div></div></div>
+
+<div id="marqueeContainer2"></div>
+<div id="dynamicSectionsContainer"></div>
+
+<section class="py-8 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
+<div class="container mx-auto px-4"><div class="max-w-3xl mx-auto">
+<div id="regCardClosed" onclick="openRegForm()" class="bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 rounded-3xl p-8 cursor-pointer hover:scale-105 transition-all shadow-2xl">
+<div class="text-center"><div class="text-7xl mb-4 animate-bounce">📝</div>
+<h2 class="text-3xl font-bold text-white mb-2">CLICK TO REGISTER</h2>
+<p class="text-2xl font-bold text-white urdu-text">رجسٹریشن کے لیے کلک کریں</p></div></div>
+<div id="regCardOpen" class="hidden">
+<button onclick="closeRegForm()" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold mb-4">✕ Close</button>
+<div class="bg-white rounded-xl shadow-2xl overflow-hidden">
+<div class="bg-gradient-to-r from-blue-800 to-purple-800 py-6 px-6 text-white text-center">
+<div class="text-5xl mb-2">🎓💻</div><h3 class="text-2xl font-bold">AL-Mehria Computer Academy</h3></div>
+<form id="registrationForm" class="p-6 space-y-4">
+<div><label class="block font-bold text-gray-700 mb-1">👤 Student Name *</label>
+<div class="flex gap-2"><input id="regName" required placeholder="Name..." class="flex-1 px-4 py-3 border-2 rounded-xl">
+<button type="button" onclick="startVoice('regName','en-US')" class="bg-blue-500 text-white px-3 rounded-xl">🎤</button></div></div>
+<div><label class="block font-bold text-gray-700 mb-1">👨 Father's Name *</label>
+<div class="flex gap-2"><input id="regFather" required placeholder="Father..." class="flex-1 px-4 py-3 border-2 rounded-xl">
+<button type="button" onclick="startVoice('regFather','en-US')" class="bg-blue-500 text-white px-3 rounded-xl">🎤</button></div></div>
+<div><label class="block font-bold text-gray-700 mb-1">📱 Contact *</label>
+<input type="tel" id="regPhone" required placeholder="03001234567" class="w-full px-4 py-3 border-2 rounded-xl text-center text-xl"></div>
+<div><label class="block font-bold text-gray-700 mb-1">📚 Course *</label>
+<select id="regCourse" required class="w-full px-4 py-3 border-2 rounded-xl"><option value="">-- Select --</option><option>MS Office</option><option>Web Development</option><option>Graphic Design</option><option>Python Programming</option><option>Computer Hardware</option><option>All Courses</option></select></div>
+<div><label class="block font-bold text-gray-700 mb-1">🏠 Address</label>
+<input id="regAddress" placeholder="Address..." class="w-full px-4 py-3 border-2 rounded-xl"></div>
+<div class="bg-green-50 p-4 rounded-xl border-2 border-green-200">
+<h4 class="text-lg font-bold text-green-800 mb-3 text-center">💰 Payment</h4>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+<label class="cursor-pointer"><input type="radio" name="payment" value="JazzCash" class="hidden peer" required><div class="peer-checked:ring-4 peer-checked:ring-red-500 bg-white p-3 rounded-xl border-2 text-center hover:bg-red-50"><div class="text-3xl">📱</div><p class="font-bold text-red-600 text-sm">JazzCash</p></div></label>
+<label class="cursor-pointer"><input type="radio" name="payment" value="Easypaisa" class="hidden peer"><div class="peer-checked:ring-4 peer-checked:ring-green-500 bg-white p-3 rounded-xl border-2 text-center hover:bg-green-50"><div class="text-3xl">💚</div><p class="font-bold text-green-600 text-sm">Easypaisa</p></div></label>
+<label class="cursor-pointer"><input type="radio" name="payment" value="Bank" class="hidden peer"><div class="peer-checked:ring-4 peer-checked:ring-blue-500 bg-white p-3 rounded-xl border-2 text-center hover:bg-blue-50"><div class="text-3xl">🏦</div><p class="font-bold text-blue-600 text-sm">Bank</p></div></label>
+<label class="cursor-pointer"><input type="radio" name="payment" value="Cash" class="hidden peer"><div class="peer-checked:ring-4 peer-checked:ring-yellow-500 bg-white p-3 rounded-xl border-2 text-center hover:bg-yellow-50"><div class="text-3xl">💵</div><p class="font-bold text-yellow-600 text-sm">Cash</p></div></label></div>
+<div class="mt-3 p-3 bg-white rounded-xl text-sm text-center">
+<span class="bg-red-100 px-3 py-1 rounded-full">📱 JazzCash: <span id="jazzNum">03027822058</span></span>
+<span class="bg-green-100 px-3 py-1 rounded-full ml-2">💚 Easypaisa: <span id="easyNum">03027822058</span></span></div></div>
+<div class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+<h4 class="text-base font-bold text-gray-800">📎 Attachments</h4>
+<div class="grid md:grid-cols-2 gap-3 text-sm">
+<div><label class="block font-bold text-gray-700 mb-1">🧑‍🎓 Student Photo</label>
+<div class="flex items-center gap-3"><div class="w-20 h-20 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden bg-white">
+<span id="regStudentPhotoIcon" class="text-2xl text-gray-400">📷</span><img id="regStudentPhotoPreview" class="hidden w-full h-full object-cover"></div>
+<input type="file" id="regStudentPhoto" accept="image/*" class="text-[11px]" onchange="handleRegImageUpload(this,'regStudentPhotoPreview','regStudentPhotoIcon')"></div></div>
+<div><label class="block font-bold text-gray-700 mb-1">🪪 Student ID</label>
+<div class="flex items-center gap-3"><div class="w-20 h-20 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden bg-white">
+<span id="regStudentIdFrontIcon" class="text-2xl text-gray-400">🪪</span><img id="regStudentIdFrontPreview" class="hidden w-full h-full object-cover"></div>
+<input type="file" id="regStudentIdFront" accept="image/*" class="text-[11px]" onchange="handleRegImageUpload(this,'regStudentIdFrontPreview','regStudentIdFrontIcon')"></div></div></div>
+<div class="mt-2"><label class="block font-bold text-gray-700 mb-1">✍️ Signature</label>
+<div class="border-2 border-gray-300 rounded-xl p-2 bg-white"><canvas id="signatureCanvas" class="w-full h-24 bg-white rounded-lg"></canvas>
+<div class="flex justify-between items-center mt-1"><p class="text-[10px] text-gray-500">Mouse/touch سے دستخط</p>
+<button type="button" onclick="clearRegSignature()" class="px-3 py-1 bg-gray-100 text-gray-700 rounded-lg text-[11px] font-semibold">🧹 Clear</button></div></div></div></div>
+<button type="submit" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-4 rounded-xl font-bold text-xl">✅ Submit</button>
+</form></div></div></div></section>
+
+<div id="regSuccessModal" class="modal fixed inset-0 bg-black/80 z-[150] hidden items-center justify-center p-4 overflow-auto">
+<div class="bg-white rounded-3xl max-w-lg w-full mx-auto my-8 shadow-2xl">
+<div class="bg-gradient-to-r from-green-500 to-green-600 py-6 px-6 text-center rounded-t-3xl"><div class="text-6xl mb-2">✅</div><h3 class="text-2xl font-bold text-white">Success!</h3></div>
+<div id="regSlipContent" class="p-6 bg-gray-50"></div>
+<div class="p-6 space-y-3">
+<div class="grid grid-cols-3 gap-3"><button onclick="shareWhatsApp()" class="bg-green-500 text-white py-3 rounded-xl font-bold">📱 WA</button>
+<button onclick="shareEmail()" class="bg-blue-500 text-white py-3 rounded-xl font-bold">📧</button>
+<button onclick="downloadSlip()" class="bg-purple-500 text-white py-3 rounded-xl font-bold">🖼️</button></div>
+<button onclick="copyRegText()" class="w-full bg-gray-200 py-3 rounded-xl font-bold">📋 Copy</button>
+<button onclick="closeRegModal()" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold">✕</button></div></div></div>
+
+<main class="py-8"><div class="container mx-auto px-4">
+<h2 id="coursesTitle" class="text-3xl font-bold text-center text-gray-800 mb-8">📚 Our Courses</h2>
+<div class="max-w-2xl mx-auto space-y-4">
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden border-t-4 border-blue-600">
+<img src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=800" alt="MS Office" class="w-full h-40 sm:h-56 object-cover" loading="lazy">
+<div class="p-5"><h3 class="text-2xl font-bold text-blue-800 text-center mb-2">MS Office</h3>
+<p class="text-gray-600 text-center mb-3">Word, Excel, PowerPoint, Inpage</p></div></div>
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden border-t-4 border-green-600">
+<img src="https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Web" class="w-full h-40 sm:h-56 object-cover" loading="lazy">
+<div class="p-5"><h3 class="text-2xl font-bold text-green-800 text-center mb-2">Web Development</h3>
+<p class="text-gray-600 text-center mb-3">HTML, CSS, JavaScript</p></div></div>
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden border-t-4 border-purple-600">
+<img src="https://images.pexels.com/photos/4348403/pexels-photo-4348403.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Design" class="w-full h-40 sm:h-56 object-cover" loading="lazy">
+<div class="p-5"><h3 class="text-2xl font-bold text-purple-800 text-center mb-2">Graphic Design</h3>
+<p class="text-gray-600 text-center mb-3">Photoshop, Illustrator</p></div></div></div>
+
+<section class="bg-gradient-to-r from-blue-900 to-blue-600 text-white rounded-3xl p-10 text-center shadow-2xl mt-12">
+<h2 class="text-4xl font-bold mb-8">📞 Contact Us</h2>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-gradient-to-br from-pink-500 to-orange-500 p-6 rounded-3xl shadow-2xl min-h-[200px]"><div class="text-5xl mb-3">📍</div><p class="font-bold text-xl">Location</p><p id="contactLocationText" class="text-sm">AL-Mehria Computer Academy Makhdumpur Pahoran</p></div>
+<div class="bg-gradient-to-br from-blue-500 to-purple-600 p-6 rounded-3xl shadow-2xl min-h-[200px]"><p class="text-5xl mb-3">📞</p><p class="font-bold text-3xl">03027822058</p><div class="mt-3"><a href="https://wa.me/923027822058" target="_blank" class="bg-green-500 text-white px-3 py-1.5 rounded-full text-xs font-bold">🟢 WhatsApp</a></div></div>
+<div class="bg-gradient-to-br from-emerald-500 to-emerald-600 p-6 rounded-3xl shadow-2xl min-h-[200px]"><p class="text-5xl mb-3">👨‍🏫</p><p class="font-bold text-2xl">Kashif Ismail</p><p class="urdu-text text-lg">کاشف اسماعیل</p></div></div></section>
+</div></main>
+
+<div id="customerFeedBottom"></div>
+
+<footer id="mainFooter" class="bg-gray-900 text-white py-8 text-center">
+<div class="text-4xl mb-3">💻</div><p class="text-xl font-bold">AL-Mehria Computer Academy</p>
+<p class="text-gray-400 urdu-text">المہریہ کمپیوٹر اکیڈمی مخدوم پور پہوڑاں</p>
+<p class="text-gray-500 mt-4">© 2024 All Rights Reserved</p></footer>
+
+<button onclick="showPasswordModal()" class="fixed bottom-6 right-6 z-50 bg-blue-800 text-white p-4 rounded-full shadow-2xl hover:bg-blue-900" style="width:56px;height:56px;display:flex;align-items:center;justify-content:center;">⚙️</button>
+<a href="https://wa.me/923027822058" target="_blank" class="fixed bottom-6 left-6 z-50 bg-green-500 text-white rounded-full shadow-2xl hover:bg-green-600 flex items-center justify-center" style="width:56px;height:56px;">💬</a>
+<div id="voiceIndicator" class="hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black/90 text-white px-12 py-10 rounded-3xl z-[100] text-center">
+<div class="text-7xl mb-4 animate-pulse">🎤</div><p class="text-2xl font-bold" id="voiceLangText">Listening...</p></div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="fixed inset-0 bg-gray-900/95 z-[100] hidden overflow-y-auto">
+<div class="container mx-auto px-4 py-6">
+<div class="flex justify-between items-center mb-6"><div><h1 class="text-3xl font-bold text-white">⚙️ Admin Control Center</h1></div>
+<div class="flex gap-2"><span id="fbStatusBadge" class="hidden bg-green-500 text-white px-3 py-2 rounded-lg text-sm font-bold">🔥 LIVE</span>
+<button onclick="closeAdminPanel()" class="bg-red-500 text-white px-6 py-3 rounded-lg font-bold">✕ Close</button></div></div>
+
+<div class="bg-white rounded-2xl p-6 shadow-lg border-4 border-orange-400 mb-6 admin-section">
+<h2 class="text-xl font-bold mb-2">🔥 Firebase Setup</h2>
+<p class="text-xs text-orange-600 urdu-text mb-2">صرف ایک دفعہ keys لگائیں — آئندہ ہمیشہ خود بخود connect ہو جائے گا!</p>
+<div class="grid md:grid-cols-3 gap-3 text-sm mb-3">
+<div><label class="block text-xs font-bold mb-1">API Key</label><input id="fbApiKey" class="w-full px-3 py-2 border-2 rounded-lg" placeholder="AIzaSy..."></div>
+<div><label class="block text-xs font-bold mb-1">Database URL</label><input id="fbDbUrl" class="w-full px-3 py-2 border-2 rounded-lg" placeholder="https://xxx.firebaseio.com"></div>
+<div><label class="block text-xs font-bold mb-1">Project ID</label><input id="fbProjectId" class="w-full px-3 py-2 border-2 rounded-lg" placeholder="project-id"></div></div>
+<div class="mt-2 text-xs"><textarea id="fbConfigBox" rows="2" class="w-full px-3 py-2 border-2 rounded-lg text-[11px]" placeholder="Firebase config paste karein..."></textarea>
+<button onclick="parseFirebaseConfigBox()" class="mt-1 w-full bg-gray-800 text-white py-2 rounded-lg font-bold text-[11px]">📥 Parse</button></div>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<button onclick="connectFirebase()" class="bg-orange-500 text-white py-2 rounded-lg font-bold">🔥 Connect & Save</button>
+<button onclick="pushAllToFirebase()" class="bg-blue-500 text-white py-2 rounded-lg font-bold">⬆️ Push All</button></div>
+<p id="fbStatus" class="text-center text-sm font-bold mt-2"></p></div>
+
+<div class="deploy-box rounded-2xl p-6 shadow-2xl mb-6 text-white admin-section">
+<h2 class="text-2xl font-bold mb-4">🚀 Deployment Control Box</h2>
+<div class="space-y-3 text-sm">
+<div class="grid md:grid-cols-2 gap-3">
+<div><label class="block text-xs font-bold text-indigo-200 mb-1">🏫 Academy Name</label>
+<div class="flex gap-1"><input id="deployAcademyName" class="flex-1 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white" value="AL-Mehria Computer Academy">
+<button onclick="startVoice('deployAcademyName','en-US')" class="bg-blue-500 text-white px-2 rounded-lg text-xs">🎤</button></div></div>
+<div><label class="block text-xs font-bold text-indigo-200 mb-1">✏️ Tagline</label>
+<div class="flex gap-1"><input id="deployTagline" class="flex-1 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white" value="Learn Technology, Build Future">
+<button onclick="startVoice('deployTagline','en-US')" class="bg-blue-500 text-white px-2 rounded-lg text-xs">🎤</button></div></div></div>
+<div class="grid md:grid-cols-3 gap-3">
+<div><label class="block text-xs font-bold text-indigo-200 mb-1">📞 Phone</label><input id="deployPhone" class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white" value="03027822058"></div>
+<div><label class="block text-xs font-bold text-indigo-200 mb-1">👨‍🏫 Instructor</label><input id="deployInstructor" class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white" value="Kashif Ismail"></div>
+<div><label class="block text-xs font-bold text-indigo-200 mb-1">📍 Address</label><input id="deployAddress" class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white" value="Makhdoompur Pahoran"></div></div>
+<div class="grid grid-cols-3 gap-3">
+<div><label class="block text-xs font-bold text-indigo-200 mb-1">🎨 Header</label><input type="color" id="deployHeaderColor" value="#1e3a8a" class="w-full h-10 rounded-lg border-0"></div>
+<div><label class="block text-xs font-bold text-indigo-200 mb-1">🖌️ Body</label><input type="color" id="deployBodyBg" value="#f3f4f6" class="w-full h-10 rounded-lg border-0"></div>
+<div><label class="block text-xs font-bold text-indigo-200 mb-1">🦶 Footer</label><input type="color" id="deployFooterBg" value="#111827" class="w-full h-10 rounded-lg border-0"></div></div>
+
+<div class="bg-white/10 rounded-xl p-4 border border-white/20 mt-4">
+<h3 class="font-bold text-emerald-300 mb-2">🌙 Ramadan Calendar Control</h3>
+<div class="flex items-center justify-between mb-2"><span class="text-sm text-white">Show Ramadan Calendar</span>
+<label class="relative inline-flex cursor-pointer"><input type="checkbox" id="ramadanToggleDeploy" class="sr-only peer" onchange="toggleRamadanFromDeploy()"><div class="w-14 h-8 bg-gray-600 rounded-full peer-checked:bg-emerald-500"></div><div class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"></div></label></div></div>
+
+<div class="bg-white/10 rounded-xl p-4 border border-white/20 mt-4">
+<h3 class="font-bold text-amber-300 mb-2">🎉 Events & Occasions Manager</h3>
+<div class="grid grid-cols-3 md:grid-cols-6 gap-1 mb-3">
+<button onclick="addQuickEvent('ramadan')" class="bg-emerald-600/80 text-white p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">🌙</div>رمضان</button>
+<button onclick="addQuickEvent('eidfitr')" class="bg-green-600/80 text-white p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">🎉</div>عید الفطر</button>
+<button onclick="addQuickEvent('eidadha')" class="bg-amber-600/80 text-white p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">🐑</div>عید الاضحٰی</button>
+<button onclick="addQuickEvent('shabbarat')" class="bg-purple-600/80 text-white p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">🌕</div>شبِ برات</button>
+<button onclick="addQuickEvent('independence')" class="bg-green-700/80 text-white p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">🇵🇰</div>14 اگست</button>
+<button onclick="addQuickEvent('custom')" class="bg-rose-600/80 text-white p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">✍️</div>Custom</button></div>
+<div id="eventFormArea" class="hidden bg-black/20 rounded-xl p-3 mb-3 border border-amber-400/30">
+<div class="grid md:grid-cols-2 gap-2 mb-2">
+<div class="flex gap-1"><input id="eventTitle" class="flex-1 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm" placeholder="Event Title...">
+<button onclick="startVoice('eventTitle','ur-PK')" class="bg-green-500 text-white px-2 rounded-lg text-xs">🎤</button></div>
+<div><select id="eventIcon" class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm">
+<option value="🌙">🌙</option><option value="🎉">🎉</option><option value="🐑">🐑</option><option value="🕌">🕌</option><option value="🌕">🌕</option><option value="🇵🇰">🇵🇰</option><option value="📢">📢</option><option value="🎓">🎓</option></select></div></div>
+<div class="flex gap-1 mb-2"><textarea id="eventContent" rows="2" class="flex-1 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-xs" placeholder="Content..."></textarea>
+<button onclick="startVoice('eventContent','ur-PK')" class="bg-green-500 text-white px-2 py-1 rounded-lg text-xs">🎤</button></div>
+<div class="grid grid-cols-4 gap-2 mb-2">
+<div><label class="text-[10px] text-amber-200">BG</label><input type="color" id="eventBgColor" value="#065f46" class="w-full h-8 rounded border-0"></div>
+<div><label class="text-[10px] text-amber-200">Text</label><input type="color" id="eventTextColor" value="#ffffff" class="w-full h-8 rounded border-0"></div>
+<div><label class="text-[10px] text-amber-200">Start</label><input type="date" id="eventStartDate" class="w-full px-1 py-1 rounded bg-white/10 border border-white/20 text-white text-[10px]"></div>
+<div><label class="text-[10px] text-amber-200">End</label><input type="date" id="eventEndDate" class="w-full px-1 py-1 rounded bg-white/10 border border-white/20 text-white text-[10px]"></div></div>
+<div class="flex items-center gap-3 mb-2"><label class="flex items-center gap-1 text-xs text-amber-200"><input type="checkbox" id="eventMarquee" class="w-4 h-4"> Marquee</label>
+<label class="flex items-center gap-1 text-xs text-amber-200"><input type="checkbox" id="eventUrdu" class="w-4 h-4" checked> RTL/اردو</label></div>
+<button onclick="saveEvent()" class="w-full bg-amber-500 text-white py-2 rounded-xl font-bold text-sm">🎉 Add Event</button></div>
+<div id="eventsList" class="max-h-48 overflow-y-auto space-y-2 mt-2"></div></div>
+
+<div class="bg-white/10 rounded-xl p-4 border border-white/20 mt-4">
+<h3 class="font-bold text-pink-300 mb-2">📄 Custom Pages Builder</h3>
+<div class="grid md:grid-cols-2 gap-2 mb-2">
+<input id="customPageTitle" class="px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm" placeholder="Page Title...">
+<select id="customPageIcon" class="px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm">
+<option value="📋">📋</option><option value="📢">📢</option><option value="🎓">🎓</option><option value="📅">📅</option><option value="💡">💡</option></select></div>
+<textarea id="customPageContent" rows="2" class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-xs mb-2" placeholder="Content..."></textarea>
+<div class="grid grid-cols-3 gap-2 mb-2">
+<input type="color" id="customPageBg" value="#1e40af" class="w-full h-8 rounded border-0">
+<input type="color" id="customPageTextColor" value="#ffffff" class="w-full h-8 rounded border-0">
+<select id="customPageStyle" class="px-2 py-1 rounded bg-white/10 border border-white/20 text-white text-xs"><option value="card">Card</option><option value="banner">Banner</option><option value="full">Full</option></select></div>
+<label class="flex items-center gap-2 mb-2 text-xs text-pink-200"><input type="checkbox" id="customPageMarquee" class="w-4 h-4"> Marquee</label>
+<button onclick="addCustomPage()" class="w-full bg-pink-500 text-white py-2 rounded-xl font-bold text-sm">📄➕ Add Page</button>
+<div id="customPagesList" class="mt-3 max-h-40 overflow-y-auto space-y-2"></div></div>
+
+<div class="bg-white/10 rounded-xl p-4 border border-white/20 mt-4">
+<h3 class="font-bold text-sky-300 mb-2">🧱 Layout Customiser</h3>
+<div class="grid grid-cols-3 gap-2 text-[11px] mb-3">
+<label class="flex items-center gap-1 text-sky-100"><input type="checkbox" id="layoutHeader" class="w-3 h-3" checked onchange="data.layout.showHeader=this.checked;saveData();renderLayoutFromSettings()"> Header</label>
+<label class="flex items-center gap-1 text-sky-100"><input type="checkbox" id="layoutRamadan" class="w-3 h-3" checked onchange="data.layout.showRamadan=this.checked;saveData();renderLayoutFromSettings()"> Ramadan</label>
+<label class="flex items-center gap-1 text-sky-100"><input type="checkbox" id="layoutVideo" class="w-3 h-3" checked onchange="data.layout.showVideo=this.checked;saveData();renderLayoutFromSettings()"> Video</label>
+<label class="flex items-center gap-1 text-sky-100"><input type="checkbox" id="layoutReg" class="w-3 h-3" checked onchange="data.layout.showRegistration=this.checked;saveData();renderLayoutFromSettings()"> Registration</label>
+<label class="flex items-center gap-1 text-sky-100"><input type="checkbox" id="layoutCourses" class="w-3 h-3" checked onchange="data.layout.showCourses=this.checked;saveData();renderLayoutFromSettings()"> Courses</label>
+<label class="flex items-center gap-1 text-sky-100"><input type="checkbox" id="layoutFooter" class="w-3 h-3" checked onchange="data.layout.showFooter=this.checked;saveData();renderLayoutFromSettings()"> Footer</label></div>
+<div class="flex gap-1 mb-1"><input id="cfText" class="flex-1 px-2 py-1 rounded-lg bg-white/10 border border-white/20 text-white text-[11px]" placeholder="Customer feed...">
+<select id="cfPos" class="px-2 py-1 rounded-lg bg-white/10 border border-white/20 text-white text-[11px]"><option value="top">Top</option><option value="bottom">Bottom</option></select></div>
+<button onclick="addCustomerFeed(document.getElementById('cfText').value,document.getElementById('cfPos').value)" class="w-full bg-sky-500 text-white py-1.5 rounded-lg text-[11px] font-bold">➕ Add Feed</button></div>
+
+<div class="bg-white/10 rounded-xl p-4 border border-white/20 mt-4">
+<h3 class="font-bold text-yellow-300 mb-2">🧩 Dynamic Field Builder</h3>
+<div class="grid md:grid-cols-2 gap-2 mb-2">
+<input id="dynFieldTitle" class="px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white" placeholder="Title...">
+<textarea id="dynFieldContent" rows="2" class="px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-xs" placeholder="Content..."></textarea></div>
+<div class="grid grid-cols-3 gap-2 mb-2">
+<input type="color" id="dynFieldBg" value="#1e40af" class="w-full h-8 rounded border-0">
+<input type="color" id="dynFieldTextColor" value="#ffffff" class="w-full h-8 rounded border-0">
+<select id="dynFieldFontSize" class="px-2 py-1 rounded bg-white/10 border border-white/20 text-white text-xs"><option value="text-lg">Normal</option><option value="text-xl">Large</option><option value="text-3xl">XL</option></select></div>
+<button onclick="addDynField()" class="w-full bg-indigo-500 text-white py-2 rounded-xl font-bold">➕ Add Section</button>
+<div id="dynFieldList" class="mt-3 max-h-32 overflow-y-auto space-y-2"></div></div>
+
+<button onclick="saveDeploySettings()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-4 rounded-xl font-bold text-lg mt-4">💾 SAVE ALL & DEPLOY LIVE 🚀</button>
+</div></div>
+
+<div class="bg-white rounded-2xl shadow-2xl mb-6 border-4 border-red-500 overflow-hidden admin-section">
+<div class="bg-gradient-to-r from-red-600 via-orange-500 to-yellow-500 text-white p-4"><h2 class="text-2xl font-bold">📩 Super SMS + 📢 Announcement</h2></div>
+<div class="p-6 space-y-4">
+<div class="bg-red-50 border-2 border-red-200 rounded-xl p-4">
+<div class="grid grid-cols-3 md:grid-cols-6 gap-2 mb-3">
+<button onclick="applySmsTemplate('fee')" class="bg-red-100 text-red-700 p-2 rounded-xl text-center text-xs font-bold"><div class="text-xl">💰</div>Fee</button>
+<button onclick="applySmsTemplate('absent')" class="bg-orange-100 text-orange-700 p-2 rounded-xl text-center text-xs font-bold"><div class="text-xl">🚫</div>Absent</button>
+<button onclick="applySmsTemplate('late')" class="bg-yellow-100 text-yellow-700 p-2 rounded-xl text-center text-xs font-bold"><div class="text-xl">⏰</div>Late</button>
+<button onclick="applySmsTemplate('congrats')" class="bg-green-100 text-green-700 p-2 rounded-xl text-center text-xs font-bold"><div class="text-xl">🎉</div>Congrats</button>
+<button onclick="applySmsTemplate('exam')" class="bg-blue-100 text-blue-700 p-2 rounded-xl text-center text-xs font-bold"><div class="text-xl">📝</div>Exam</button>
+<button onclick="applySmsTemplate('custom')" class="bg-gray-100 text-gray-700 p-2 rounded-xl text-center text-xs font-bold"><div class="text-xl">✍️</div>Custom</button></div>
+<input id="smsTargetName" class="w-full px-3 py-2 border-2 rounded-lg mb-2" placeholder="Name/Group...">
+<div class="flex gap-2 mb-2"><textarea id="smsMessageText" rows="3" class="flex-1 px-3 py-2 border-2 rounded-xl text-sm" placeholder="Message..."></textarea>
+<div class="flex flex-col gap-1"><button onclick="startVoice('smsMessageText','en-US')" class="bg-blue-500 text-white text-xs px-3 py-1 rounded-lg">🎤EN</button>
+<button onclick="startVoice('smsMessageText','ur-PK')" class="bg-green-500 text-white text-xs px-3 py-1 rounded-lg">🎤UR</button></div></div>
+<div class="grid grid-cols-4 gap-2">
+<button onclick="sendSmsWhatsApp()" class="bg-green-500 text-white py-2 rounded-xl font-bold text-sm">📱 WA</button>
+<button onclick="sendSmsEmail()" class="bg-blue-500 text-white py-2 rounded-xl font-bold text-sm">📧</button>
+<button onclick="copySmsText()" class="bg-gray-200 py-2 rounded-xl font-bold text-sm">📋</button>
+<button onclick="smsToAnnouncement()" class="bg-red-500 text-white py-2 rounded-xl font-bold text-sm">📢</button></div></div>
+<div class="bg-orange-50 border-2 border-orange-300 rounded-xl p-4">
+<h3 class="font-bold text-orange-800 mb-3">📢 Super Announcement</h3>
+<div class="flex gap-2 mb-3"><textarea id="superAnnounceInput" rows="2" class="flex-1 px-3 py-2 border-2 rounded-xl text-sm" placeholder="Announcement..."></textarea>
+<div class="flex flex-col gap-1"><button onclick="startVoice('superAnnounceInput','en-US')" class="bg-blue-500 text-white text-xs px-3 py-1 rounded-lg">🎤EN</button>
+<button onclick="startVoice('superAnnounceInput','ur-PK')" class="bg-green-500 text-white text-xs px-3 py-1 rounded-lg">🎤UR</button></div></div>
+<div class="grid grid-cols-4 gap-3 mb-3">
+<div><label class="block text-xs font-bold mb-1">🔊 Speak</label><select id="superAnnounceSpeakInterval" class="w-full px-2 py-2 border-2 rounded-lg text-xs"><option value="0">Off</option><option value="2">2 min</option><option value="5">5 min</option><option value="10">10 min</option></select></div>
+<div><label class="block text-xs font-bold mb-1">⏱️ Duration</label><select id="superAnnounceDuration" class="w-full px-2 py-2 border-2 rounded-lg text-xs"><option value="0">♾️</option><option value="10">10 min</option><option value="30">30 min</option><option value="60">1 hr</option></select></div>
+<div><label class="block text-xs font-bold mb-1">🗣️ Voice</label><select id="superAnnounceVoiceLang" class="w-full px-2 py-2 border-2 rounded-lg text-xs"><option value="ur-PK">Urdu</option><option value="en-US">EN</option></select></div>
+<div class="flex items-end"><button onclick="saveSuperAnnouncement()" class="w-full bg-orange-500 text-white py-2 rounded-xl font-bold text-sm">📢 ACTIVATE!</button></div></div>
+<button onclick="stopSuperAnnouncement()" class="w-full bg-gray-600 text-white py-2 rounded-xl font-bold">⏹️ Stop</button></div></div></div>
+
+<div class="bg-white rounded-2xl shadow-2xl mb-6 border-4 border-purple-500 overflow-hidden admin-section">
+<div class="bg-gradient-to-r from-purple-700 to-indigo-700 text-white p-4"><h2 class="text-2xl font-bold">🎓 Dashboard</h2></div>
+<div class="p-6">
+<div class="grid md:grid-cols-3 gap-4 mb-6">
+<div onclick="openDiplomaGenerator()" class="bg-gradient-to-br from-yellow-400 to-orange-500 p-6 rounded-2xl text-white cursor-pointer hover:scale-105 transition-all shadow-lg"><div class="text-5xl mb-3">🏆</div><h3 class="text-xl font-bold">Diploma Generator</h3></div>
+<div onclick="openIdCardGenerator()" class="bg-gradient-to-br from-blue-400 to-blue-600 p-6 rounded-2xl text-white cursor-pointer hover:scale-105 transition-all shadow-lg"><div class="text-5xl mb-3">🪪</div><h3 class="text-xl font-bold">ID Card Maker</h3></div>
+<div class="bg-gradient-to-br from-green-400 to-green-600 p-6 rounded-2xl text-white shadow-lg"><div class="text-5xl mb-3">💰</div><h3 class="text-xl font-bold">Fee Manager</h3><p class="text-sm" id="feeStats">-</p></div></div>
+<div class="bg-gray-50 rounded-xl p-4 border-2 border-gray-200">
+<div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold">👥 Students</h3>
+<div class="flex gap-2"><input id="studentSearch" placeholder="🔍" class="px-3 py-2 border rounded-lg w-32" onkeyup="filterStudents()">
+<button onclick="exportStudents()" class="bg-green-500 text-white px-4 py-2 rounded-lg font-bold">📤</button></div></div>
+<div class="overflow-x-auto max-h-64 overflow-y-auto">
+<table class="w-full text-left"><thead class="bg-gray-200 sticky top-0"><tr><th class="p-3">Student</th><th class="p-3">Course</th><th class="p-3">Fee</th><th class="p-3">Actions</th></tr></thead>
+<tbody id="studentTableBody"><tr><td colspan="4" class="p-8 text-center text-gray-500">No students</td></tr></tbody></table></div></div></div></div>
+
+<div class="grid lg:grid-cols-2 gap-6 mb-6">
+<div class="bg-white rounded-xl p-6 shadow-lg border-4 border-blue-500 admin-section">
+<h2 class="text-xl font-bold mb-2">📺 Video + 🔴 Live Class</h2>
+<div class="space-y-3 text-sm">
+<div class="flex items-center justify-between"><span class="font-bold">📺 Video On/Off</span>
+<label class="relative inline-flex cursor-pointer"><input type="checkbox" id="videoToggle" checked class="sr-only peer" onchange="toggleVideo()"><div class="w-14 h-8 bg-gray-300 rounded-full peer-checked:bg-green-500"></div><div class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"></div></label></div>
+<div class="flex gap-1 mb-2"><input id="videoUrlInput" placeholder="YouTube URL..." class="flex-1 px-3 py-2 border-2 rounded-lg"></div>
+<button onclick="saveVideoSettings()" class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold">💾 Save</button>
+<div class="bg-red-50 border-2 border-red-400 rounded-xl p-3 mt-2">
+<h3 class="font-bold text-red-700 mb-2">🔴 Live Class</h3>
+<div class="grid grid-cols-4 gap-2 mb-2">
+<button onclick="quickLive('meet')" class="bg-green-500 text-white py-2 rounded-xl font-bold text-xs">📹 Meet</button>
+<button onclick="quickLive('zoom')" class="bg-blue-500 text-white py-2 rounded-xl font-bold text-xs">🔵 Zoom</button>
+<button onclick="quickLive('youtube')" class="bg-red-500 text-white py-2 rounded-xl font-bold text-xs">▶️ YT</button>
+<button onclick="quickLive('custom')" class="bg-purple-500 text-white py-2 rounded-xl font-bold text-xs">🔗 URL</button></div>
+<input id="liveClassUrl" placeholder="URL..." class="w-full px-3 py-2 border-2 border-red-300 rounded-lg text-sm mb-2">
+<input id="liveClassTitleInput" placeholder="Title..." class="w-full px-3 py-2 border-2 border-red-300 rounded-lg mb-2 text-sm">
+<div class="grid grid-cols-2 gap-2">
+<button onclick="startLiveClass()" class="bg-red-600 text-white py-3 rounded-xl font-bold">🔴 GO LIVE</button>
+<button onclick="stopLiveClass()" class="bg-gray-700 text-white py-3 rounded-xl font-bold">⏹️ Stop</button></div>
+<div id="liveClassStatus" class="hidden mt-2 bg-red-600 text-white text-center py-2 rounded-lg font-bold text-sm animate-pulse-custom">🔴 LIVE NOW!</div>
+</div></div></div>
+<div class="space-y-6">
+<div class="bg-white rounded-xl p-6 shadow-lg border-4 border-red-500 admin-section">
+<h2 class="text-xl font-bold mb-2">🔴 Broadcast</h2>
+<input id="broadcastGroupsInput" placeholder="ALL, G1, G2" class="w-full px-3 py-2 border-2 rounded-lg text-xs mb-2">
+<div class="flex gap-1 mb-2"><input id="broadcastInput" placeholder="Message..." class="flex-1 px-4 py-3 border-2 rounded-lg">
+<button onclick="startVoice('broadcastInput','ur-PK')" class="bg-green-500 text-white px-3 rounded-lg">🎤</button></div>
+<div class="flex gap-2"><button onclick="sendBroadcast()" class="flex-1 bg-red-600 text-white py-3 rounded-lg font-bold">🔴 SEND</button>
+<button onclick="stopBroadcast()" class="bg-gray-600 text-white px-6 py-3 rounded-lg font-bold">⏹️</button></div></div>
+<div class="bg-white rounded-xl p-6 shadow-lg border-4 border-yellow-500 admin-section">
+<h2 class="text-xl font-bold mb-2">📢 Marquees</h2>
+<div class="space-y-2 text-sm">
+<input id="topPromoText1Input" class="w-full px-2 py-1 border rounded" placeholder="Line 1...">
+<input id="topPromoText2Input" class="w-full px-2 py-1 border rounded" placeholder="Line 2...">
+<button onclick="savePromotionSettings()" class="w-full bg-yellow-500 text-white py-2 rounded-lg font-bold">💾 Save</button>
+<div class="flex gap-1"><input id="newMarqueeText" placeholder="Custom..." class="flex-1 px-2 py-2 border rounded-lg">
+<button onclick="startVoice('newMarqueeText','ur-PK')" class="bg-green-500 text-white px-2 rounded-lg">🎤</button></div>
+<select id="marqueeBg" class="w-full px-2 py-2 border rounded-lg text-xs"><option value="bg-blue-600">🔵</option><option value="bg-green-600">🟢</option><option value="bg-red-600">🔴</option><option value="rainbow-bg">🌈</option></select>
+<select id="marqueeSpeed" class="w-full px-2 py-2 border rounded-lg text-xs"><option value="30">Slow</option><option value="20" selected>Normal</option><option value="10">Fast</option></select>
+<button onclick="addMarquee()" class="w-full bg-orange-500 text-white py-2 rounded-lg font-bold">➕ Add</button>
+<div id="marqueeList" class="max-h-32 overflow-y-auto space-y-2"></div></div></div></div></div>
+
+<div class="grid lg:grid-cols-2 gap-6 mb-6">
+<div class="bg-white rounded-xl p-6 shadow-lg border-4 border-green-500 admin-section">
+<h2 class="text-xl font-bold mb-2">💳 Payment + 🔐 Password</h2>
+<div class="space-y-2 text-sm">
+<input id="jazzCashNameInput" value="Kashif Ismail" class="w-full px-3 py-2 border-2 rounded-lg" placeholder="JazzCash Name">
+<input id="jazzCashNumber" value="03027822058" class="w-full px-3 py-2 border-2 rounded-lg" placeholder="JazzCash #">
+<input id="easypaisaNameInput" value="Kashif Ismail" class="w-full px-3 py-2 border-2 rounded-lg" placeholder="Easypaisa Name">
+<input id="easypaisaNumber" value="03027822058" class="w-full px-3 py-2 border-2 rounded-lg" placeholder="Easypaisa #">
+<button onclick="savePaymentNumbers()" class="w-full bg-green-600 text-white py-2 rounded-lg font-bold">💾 Save</button>
+<div class="border-t pt-3 mt-3"><input type="password" id="currentPassword" placeholder="Current Password" class="w-full px-3 py-2 border-2 rounded-lg mb-2">
+<input type="password" id="newPassword" placeholder="New Password" class="w-full px-3 py-2 border-2 rounded-lg mb-2">
+<button onclick="changePassword()" class="w-full bg-gray-800 text-white py-2 rounded-lg font-bold">🔑 Change</button></div></div></div>
+
+<!-- CLOUD STORAGE -->
+<div class="bg-white rounded-xl p-6 shadow-lg border-4 border-cyan-500 admin-section">
+<h2 class="text-xl font-bold mb-2">☁️ Cloud Storage & Backup</h2>
+<div class="space-y-2 text-sm">
+<div id="backupStats" class="bg-cyan-50 p-3 rounded-lg text-xs"></div>
+<button onclick="downloadFullBackup()" class="w-full bg-cyan-600 text-white py-2 rounded-lg font-bold">⬇️ Full Backup (JSON)</button>
+<button onclick="exportStudents()" class="w-full bg-green-600 text-white py-2 rounded-lg font-bold">📊 Students CSV</button>
+<div><label class="block text-xs font-bold mb-1">⬆️ Restore Backup</label>
+<input type="file" id="restoreFile" accept=".json" onchange="restoreFromBackup(this)" class="w-full text-xs"></div>
+<div class="border-t pt-2 mt-2"><p class="text-xs font-bold mb-1">💾 Quick Snapshots</p>
+<div class="grid grid-cols-3 gap-1">
+<button onclick="saveSnapshot(1)" class="bg-gray-200 py-1 rounded text-[10px] font-bold">💾 Slot 1</button>
+<button onclick="saveSnapshot(2)" class="bg-gray-200 py-1 rounded text-[10px] font-bold">💾 Slot 2</button>
+<button onclick="saveSnapshot(3)" class="bg-gray-200 py-1 rounded text-[10px] font-bold">💾 Slot 3</button>
+<button onclick="loadSnapshot(1)" class="bg-blue-200 py-1 rounded text-[10px] font-bold">📂 Load 1</button>
+<button onclick="loadSnapshot(2)" class="bg-blue-200 py-1 rounded text-[10px] font-bold">📂 Load 2</button>
+<button onclick="loadSnapshot(3)" class="bg-blue-200 py-1 rounded text-[10px] font-bold">📂 Load 3</button></div></div>
+</div></div>
+</div>
+
+<!-- NOTICE BOARD MANAGER -->
+<div class="bg-white rounded-2xl p-6 shadow-lg border-4 border-amber-500 mb-6 admin-section">
+<h2 class="text-xl font-bold mb-2">📋 Notice Board Manager</h2>
+<div class="grid grid-cols-4 md:grid-cols-8 gap-1 mb-3">
+<button onclick="applyNoticeTemplate('today')" class="bg-blue-100 text-blue-700 p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">📅</div>آج</button>
+<button onclick="applyNoticeTemplate('exam')" class="bg-red-100 text-red-700 p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">📝</div>امتحان</button>
+<button onclick="applyNoticeTemplate('fee')" class="bg-green-100 text-green-700 p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">💰</div>فیس</button>
+<button onclick="applyNoticeTemplate('holiday')" class="bg-yellow-100 text-yellow-700 p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">🎉</div>چھٹی</button>
+<button onclick="applyNoticeTemplate('course')" class="bg-purple-100 text-purple-700 p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">📚</div>کورس</button>
+<button onclick="applyNoticeTemplate('time')" class="bg-orange-100 text-orange-700 p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">⏰</div>ٹائم</button>
+<button onclick="applyNoticeTemplate('result')" class="bg-emerald-100 text-emerald-700 p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">🏆</div>نتیجہ</button>
+<button onclick="applyNoticeTemplate('custom')" class="bg-gray-100 text-gray-700 p-2 rounded-lg text-center text-[10px] font-bold"><div class="text-lg">✍️</div>Custom</button></div>
+<div class="space-y-2">
+<div class="flex gap-1"><input id="noticeTitle" class="flex-1 px-3 py-2 border-2 rounded-lg" placeholder="Title...">
+<button onclick="startVoice('noticeTitle','ur-PK')" class="bg-green-500 text-white px-2 rounded-lg">🎤</button></div>
+<div class="flex gap-1"><textarea id="noticeContent" rows="2" class="flex-1 px-3 py-2 border-2 rounded-lg text-sm" placeholder="Content..."></textarea>
+<button onclick="startVoice('noticeContent','ur-PK')" class="bg-green-500 text-white px-2 rounded-lg">🎤</button></div>
+<select id="noticeType" class="w-full px-3 py-2 border-2 rounded-lg text-sm">
+<option value="normal">🟢 Normal</option><option value="info">🔵 Info</option><option value="important">🟡 Important</option><option value="urgent">🔴 Urgent</option></select>
+<button onclick="addNotice()" class="w-full bg-amber-500 text-white py-2 rounded-lg font-bold">📋 Add Notice</button>
+<div id="noticeListAdmin" class="max-h-32 overflow-y-auto space-y-1"></div></div></div>
+
+<div class="bg-white rounded-xl p-6 shadow-lg border-4 border-indigo-500 mb-6 admin-section">
+<h2 class="text-xl font-bold mb-4 text-center">📘 Guides</h2>
+<div class="grid grid-cols-3 gap-2 mb-4">
+<button onclick="showGuide('readme')" class="bg-indigo-500 text-white py-2 rounded-xl font-bold text-xs">📖 Admin</button>
+<button onclick="showGuide('firebase')" class="bg-orange-500 text-white py-2 rounded-xl font-bold text-xs">🔥 Firebase</button>
+<button onclick="showGuide('github')" class="bg-gray-800 text-white py-2 rounded-xl font-bold text-xs">🐙 GitHub</button></div>
+<div id="guideContent" class="guide-section bg-gray-50 rounded-xl p-4 border-2 border-gray-200 text-sm leading-loose"></div></div>
+
+</div></div>
+
+<!-- DIPLOMA MODAL -->
+<div id="diplomaModal" class="modal fixed inset-0 bg-black/90 z-[150] hidden overflow-y-auto">
+<div class="container mx-auto px-4 py-8"><div class="bg-white rounded-2xl shadow-2xl max-w-6xl mx-auto max-h-[90vh] flex flex-col overflow-hidden">
+<div class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white p-4 flex justify-between items-center">
+<h2 class="text-2xl font-bold">🏆 Diploma Generator</h2>
+<button onclick="closeDiplomaGenerator()" class="bg-white/20 px-4 py-2 rounded-lg font-bold">✕</button></div>
+<div class="grid lg:grid-cols-2 gap-6 p-6 overflow-y-auto flex-1">
+<div class="space-y-3">
+<div><label class="text-sm font-bold">Student Name *</label><input id="dipStudentName" placeholder="Name..." class="w-full px-3 py-2 border-2 rounded-lg" oninput="updateDiplomaPreview()"></div>
+<div><label class="text-sm font-bold">Father</label><input id="dipFatherName" placeholder="Father..." class="w-full px-3 py-2 border-2 rounded-lg" oninput="updateDiplomaPreview()"></div>
+<div class="grid grid-cols-2 gap-2"><div><label class="text-sm font-bold">Course</label><select id="dipCourse" class="w-full px-3 py-2 border-2 rounded-lg" onchange="updateDiplomaPreview()"><option>MS Office</option><option>Web Development</option><option>Graphic Design</option><option>Python</option></select></div>
+<div><label class="text-sm font-bold">Duration</label><input id="dipDuration" value="3 Months" class="w-full px-3 py-2 border-2 rounded-lg" oninput="updateDiplomaPreview()"></div></div>
+<div class="grid grid-cols-2 gap-2"><div><label class="text-sm font-bold">Grade</label><select id="dipGrade" class="w-full px-3 py-2 border-2 rounded-lg" onchange="updateDiplomaPreview()"><option>A+</option><option>A</option><option>B+</option><option>B</option></select></div>
+<div><label class="text-sm font-bold">Reg No</label><input id="dipRegNo" value="ALM-2024-001" class="w-full px-3 py-2 border-2 rounded-lg" oninput="updateDiplomaPreview()"></div></div>
+<div><label class="text-sm font-bold">Date</label><input type="date" id="dipDate" class="w-full px-3 py-2 border-2 rounded-lg" onchange="updateDiplomaPreview()"></div>
+<div><label class="text-sm font-bold">Text Color</label><input type="color" id="dipTextColor" value="#1e3a8a" class="w-full h-10 border-2 rounded-lg" onchange="updateDiplomaPreview()"></div>
+<div class="grid grid-cols-3 gap-2">
+<button onclick="setDiplomaTemplate('gold')" class="bg-yellow-400 p-2 rounded-lg font-bold text-sm">🥇Gold</button>
+<button onclick="setDiplomaTemplate('blue')" class="bg-blue-400 p-2 rounded-lg font-bold text-white text-sm">🔵Blue</button>
+<button onclick="setDiplomaTemplate('green')" class="bg-green-400 p-2 rounded-lg font-bold text-white text-sm">🟢Green</button></div>
+<button onclick="downloadDiploma()" class="w-full bg-green-500 text-white py-4 rounded-xl font-bold text-xl">⬇️ Download JPG</button></div>
+<div class="bg-gray-100 rounded-xl p-4">
+<h3 class="text-lg font-bold text-center mb-3">Preview</h3>
+<div id="diplomaPreview" class="diploma-template diploma-gold text-center">
+<div class="text-4xl mb-2">🎓</div><h1 class="text-3xl font-bold text-gray-800 mb-1">CERTIFICATE</h1>
+<p class="text-gray-600 mb-3">OF ACHIEVEMENT</p><p class="text-gray-600 mb-2">This is to certify that</p>
+<h2 id="prevName" class="text-2xl font-bold text-blue-800 border-b-2 border-blue-800 inline-block px-8 py-2 mb-2">Student Name</h2>
+<p class="text-gray-600 mb-1">S/O <span id="prevFather">Father</span></p>
+<p class="text-gray-600 mt-3">has successfully completed</p>
+<h3 id="prevCourse" class="text-xl font-bold text-green-800 mt-2">Course</h3>
+<p class="text-gray-600">Duration: <span id="prevDuration">3 Months</span> | Grade: <span id="prevGrade" class="font-bold text-orange-600">A+</span></p>
+<div class="mt-4 pt-3 border-t border-gray-300"><div class="grid grid-cols-2 gap-4 text-sm">
+<div><p class="text-gray-500 text-xs">Reg No:</p><p id="prevRegNo" class="font-bold text-sm">ALM-001</p></div>
+<div><p class="text-gray-500 text-xs">Date:</p><p id="prevDate" class="font-bold text-sm">--</p></div></div></div>
+</div></div></div></div></div></div>
+
+<!-- ID CARD MODAL -->
+<div id="idCardModal" class="modal fixed inset-0 bg-black/90 z-[150] hidden overflow-y-auto">
+<div class="container mx-auto px-4 py-8"><div class="bg-white rounded-2xl shadow-2xl max-w-4xl mx-auto max-h-[90vh] flex flex-col overflow-hidden">
+<div class="bg-gradient-to-r from-blue-500 to-blue-700 text-white p-4 flex justify-between items-center">
+<h2 class="text-2xl font-bold">🪪 ID Card</h2>
+<button onclick="closeIdCardGenerator()" class="bg-white/20 px-4 py-2 rounded-lg font-bold">✕</button></div>
+<div class="grid md:grid-cols-2 gap-6 p-6 overflow-y-auto flex-1">
+<div class="space-y-3">
+<div onclick="document.getElementById('idCardPhoto').click()" class="w-32 h-32 mx-auto bg-blue-100 rounded-2xl flex items-center justify-center cursor-pointer border-4 border-dashed border-blue-400 overflow-hidden"><img id="idCardPhotoPreview" class="hidden w-full h-full object-cover"><span id="idCardPhotoIcon" class="text-5xl">📷</span></div>
+<input type="file" id="idCardPhoto" accept="image/*" onchange="previewIdCardPhoto(this)" class="hidden">
+<input id="idCardName" placeholder="Name" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateIdCardPreview()">
+<input id="idCardFather" placeholder="Father" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateIdCardPreview()">
+<select id="idCardCourse" class="w-full px-4 py-2 border-2 rounded-lg" onchange="updateIdCardPreview()"><option>MS Office</option><option>Web Development</option><option>Graphic Design</option></select>
+<input id="idCardRegNo" placeholder="Reg No" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateIdCardPreview()">
+<input id="idCardPhone" placeholder="Phone" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateIdCardPreview()">
+<button onclick="downloadIdCard()" class="w-full bg-blue-500 text-white py-3 rounded-lg font-bold text-lg">⬇️ Download</button></div>
+<div class="bg-gray-100 rounded-xl p-4">
+<h3 class="text-lg font-bold text-center mb-3">Preview</h3>
+<div id="idCardPreview" class="idcard-front mx-auto shadow-2xl">
+<div class="text-center border-b border-white/20 pb-3 mb-3"><div class="flex items-center justify-center gap-2 mb-1"><span class="text-2xl">🎓</span><span class="font-bold text-lg">AL-Mehria Computer Academy</span></div></div>
+<div class="flex gap-4 items-start"><div id="idPhotoBox" class="w-24 h-28 bg-white/10 rounded-xl flex items-center justify-center text-4xl text-white/40 border-2 border-white/20 flex-shrink-0 overflow-hidden">👤</div>
+<div class="flex-1 space-y-1.5"><div><p class="text-[10px] text-blue-300">NAME</p><p class="font-bold text-base" id="idPrevName">Name</p></div><div><p class="text-[10px] text-blue-300">FATHER</p><p class="text-sm" id="idPrevFather">Father</p></div><div class="flex gap-3"><div><p class="text-[10px] text-blue-300">COURSE</p><p class="text-xs font-semibold" id="idPrevCourse">MS Office</p></div><div><p class="text-[10px] text-blue-300">REG#</p><p class="text-xs" id="idPrevReg">ALM-001</p></div></div></div></div>
+<div class="mt-3 pt-2 border-t border-white/20 text-center text-[10px]">📞 <span id="idPrevPhone">03027822058</span></div>
+</div></div></div></div></div></div>
+
+<script>
+var currentLang="en",adminPassword=localStorage.getItem("adminPassword")||"7890",fontIndex=0,fontInterval=null,firebaseDB=null,fbConnected=false;
+var superSpeakTimer=null,globalSpeakTimer=null;
+var fontsEN=["font-poppins","font-roboto","font-opensans","font-montserrat","font-cairo","font-tajawal","font-playfair","font-merriweather","font-raleway","font-oswald","font-nunito","font-quicksand"];
+var fontsUR=["font-nastaliq","font-amiri","font-scheherazade","font-lateef","font-cairo","font-tajawal","font-almarai","font-changa","font-elmessiri","font-reem","font-nastaliq","font-amiri"];
+var data={marquees:[],videoUrl:"https://www.youtube.com/embed/ScMzIvxBSi4",videoEnabled:true,broadcast:"",broadcastGroups:"ALL",students:[],jazzCash:"03027822058",easypaisa:"03027822058",jazzCashName:"Kashif Ismail",easypaisaName:"Kashif Ismail",topPromo:{text1:"🎓 AL-Mehria Computer Academy | المہریہ کمپیوٹر اکیڈمی | 📞 03027822058",text2:"🎓 Admissions Open | داخلے جاری ہیں"},liveClass:{active:false,url:"",title:""},superAnnounce:{text:"",enabled:false,speakInterval:0,duration:0,voiceLang:"ur-PK",createdAt:null},globalSpeak:{text:"",lang:"ur-PK",repeat:0,active:false},style:{academyName:"AL-Mehria Computer Academy",tagline:"Learn Technology, Build Future",phone:"03027822058",instructor:"Kashif Ismail",address:"Makhdoompur Pahoran",headerColor:"",bodyBg:"",footerBg:""},dynamicSections:[],customPages:[],events:[],customerFeeds:[],notices:[],layout:{showHeader:true,showRamadan:true,showVideo:true,showRegistration:true,showCourses:true,showFooter:true},themes:{},ramadanVisible:false,firebase:{apiKey:"",dbUrl:"",projectId:""}};
+var guides={readme:"<h2 class='text-xl font-bold text-indigo-800 mb-3'>📘 Admin Guide</h2><p><b>🔐 Password:</b> 7890</p><p class='mt-2'><b>🔥 Firebase:</b> ایک دفعہ keys لگائیں — ہمیشہ auto-connect</p><p><b>🚀 Deploy Box:</b> Academy name, phone, colors — سب یہاں بدلیں</p><p><b>📩 SMS:</b> 6 Templates — WhatsApp/Email سے بھیجیں</p><p><b>📢 Announcement:</b> Auto-speak — position choose کریں</p><p><b>🎓 Dashboard:</b> Diploma, ID Card, Fee, Students</p><p><b>📺 Live Class:</b> Meet/Zoom/YouTube — ایک کلک سے</p>",firebase:"<h2 class='text-xl font-bold text-orange-800 mb-3'>🔥 Firebase Setup</h2><p><b>Step 1:</b> console.firebase.google.com → Create project</p><p><b>Step 2:</b> Build → Realtime Database → Create → test mode</p><p><b>Step 3:</b> Settings → Web app → apiKey, databaseURL, projectId copy</p><p><b>Step 4:</b> Admin Panel → Firebase → Paste → Connect & Save</p><p class='bg-green-100 p-2 rounded mt-2 font-bold'>✅ صرف ایک دفعہ — پھر ہمیشہ خود connect!</p>",github:"<h2 class='text-xl font-bold text-gray-800 mb-3'>🐙 GitHub Pages Deploy</h2><p><b>Step 1:</b> github.com → New repository</p><p><b>Step 2:</b> Upload index.html</p><p><b>Step 3:</b> Settings → Pages → Deploy from branch → main</p><p class='bg-green-100 p-2 rounded font-bold mt-2'>https://yourname.github.io/repo/</p>"};
+var lastReg={},lastRegAttachments={studentPhoto:"",signature:""};
+var quickEventTemplates={ramadan:{title:"🌙 رمضان المبارک",icon:"🌙",content:"رمضان کریم مبارک!",bg:"#065f46",textColor:"#ffffff",urdu:true,marquee:true},eidfitr:{title:"🎉 عید مبارک!",icon:"🎉",content:"عید مبارک!",bg:"#15803d",textColor:"#ffffff",urdu:true,marquee:true},eidadha:{title:"🐑 عید الاضحٰی مبارک!",icon:"🐑",content:"عید الاضحٰی مبارک!",bg:"#92400e",textColor:"#ffffff",urdu:true,marquee:true},shabbarat:{title:"🌕 شبِ برات مبارک",icon:"🌕",content:"شبِ برات مبارک!",bg:"#581c87",textColor:"#ffffff",urdu:true,marquee:true},independence:{title:"🇵🇰 14 اگست مبارک!",icon:"🇵🇰",content:"پاکستان زندہ باد!",bg:"#166534",textColor:"#ffffff",urdu:true,marquee:true},custom:{title:"",icon:"🎉",content:"",bg:"#1e40af",textColor:"#ffffff",urdu:false,marquee:false}};
+
+function showGuide(t){document.getElementById("guideContent").innerHTML=guides[t]||""}
+function saveData(){localStorage.setItem("academyData",JSON.stringify(data));if(fbConnected&&firebaseDB){try{firebaseDB.ref("academyData").set(data)}catch(e){}}}
+function applyFontClass(c){var b=document.body;b.classList.forEach(function(x){if(x.startsWith("font-"))b.classList.remove(x)});b.classList.add(c)}
+function startFontRotation(){var f=currentLang==="ur"?fontsUR:fontsEN;fontIndex=0;applyFontClass(f[0]);if(fontInterval)clearInterval(fontInterval);fontInterval=setInterval(function(){fontIndex=(fontIndex+1)%f.length;applyFontClass(f[fontIndex])},5000)}
+function setLanguage(e){currentLang=e;document.getElementById("btnEN").className=e==="en"?"px-4 py-1 rounded-full text-sm font-bold bg-blue-600":"px-4 py-1 rounded-full text-sm font-bold bg-gray-600";document.getElementById("btnUR").className=e==="ur"?"px-4 py-1 rounded-full text-sm font-bold bg-green-600 urdu-text":"px-4 py-1 rounded-full text-sm font-bold bg-gray-600 urdu-text";if(e==="ur"){document.body.classList.add("rtl");document.getElementById("academyName").textContent="المہریہ کمپیوٹر اکیڈمی";document.getElementById("academyTagline").textContent="ٹیکنالوجی سیکھیں، مستقبل بنائیں";document.getElementById("coursesTitle").textContent="📚 ہمارے کورسز"}else{document.body.classList.remove("rtl");document.getElementById("academyName").textContent=data.style.academyName||"AL-Mehria Computer Academy";document.getElementById("academyTagline").textContent=data.style.tagline||"Learn Technology, Build Future";document.getElementById("coursesTitle").textContent="📚 Our Courses"}startFontRotation()}
+function showPasswordModal(){document.getElementById("passwordModal").classList.remove("hidden");document.getElementById("passwordModal").classList.add("flex");document.getElementById("adminPasswordInput").focus()}
+function checkPassword(){if(document.getElementById("adminPasswordInput").value===adminPassword){document.getElementById("passwordModal").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");document.getElementById("passwordError").classList.add("hidden");loadAdminData();showGuide("readme")}else{document.getElementById("passwordError").classList.remove("hidden")}document.getElementById("adminPasswordInput").value=""}
+function closeAdminPanel(){document.getElementById("adminPanel").classList.add("hidden")}
+function changePassword(){var c=document.getElementById("currentPassword").value,n=document.getElementById("newPassword").value;if(c!==adminPassword){alert("❌ Wrong!");return}if(n.length<4){alert("Min 4!");return}adminPassword=n;localStorage.setItem("adminPassword",n);alert("✅ Changed!")}
+var recognition=null;function initVoice(){if("webkitSpeechRecognition" in window)recognition=new webkitSpeechRecognition();else if("SpeechRecognition" in window)recognition=new SpeechRecognition();if(recognition){recognition.continuous=false;recognition.interimResults=false;recognition.onstart=function(){document.getElementById("voiceIndicator").classList.remove("hidden")};recognition.onend=function(){document.getElementById("voiceIndicator").classList.add("hidden")};recognition.onresult=function(e){var t=e.results[0][0].transcript;if(window.currentVoiceInput){var el=document.getElementById(window.currentVoiceInput);if(el.tagName==="TEXTAREA")el.value+=t;else el.value+=t;el.dispatchEvent(new Event("input"))}}}}
+function startVoice(id,lang){if(!recognition){alert("Use Chrome!");return}window.currentVoiceInput=id;recognition.lang=lang;document.getElementById("voiceLangText").textContent=lang==="ur-PK"?"اردو میں بولیں...":"Speak...";try{recognition.start()}catch(e){}}
+function speakText(t,l){if(!("speechSynthesis" in window))return;try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l||"ur-PK";u.rate=0.9;window.speechSynthesis.speak(u)}catch(e){}}
+function openRegForm(){document.getElementById("regCardClosed").classList.add("hidden");document.getElementById("regCardOpen").classList.remove("hidden")}
+function closeRegForm(){document.getElementById("regCardOpen").classList.add("hidden");document.getElementById("regCardClosed").classList.remove("hidden")}
+function handleRegImageUpload(inp,imgId,iconId){if(inp.files&&inp.files[0]){var r=new FileReader();r.onload=function(e){var img=document.getElementById(imgId);var icon=document.getElementById(iconId);if(img){img.src=e.target.result;img.classList.remove("hidden")}if(icon)icon.classList.add("hidden")};r.readAsDataURL(inp.files[0])}}
+function closeRegModal(){document.getElementById("regSuccessModal").classList.add("hidden")}
+function getRegText(){return"🎓 AL-Mehria Computer Academy\n📍 Makhdoompur Pahoran | 📞 03027822058\n━━━━━━━━━━━\n👤 "+lastReg.name+"\n👨 "+lastReg.father+"\n📱 "+lastReg.phone+"\n📚 "+lastReg.course+"\n💰 "+lastReg.payment+"\n📅 "+lastReg.date+"\n🔢 "+lastReg.regNo}
+function shareWhatsApp(){window.open("https://wa.me/?text="+encodeURIComponent(getRegText()),"_blank")}
+function shareEmail(){window.open("mailto:?subject=Registration&body="+encodeURIComponent(getRegText()),"_blank")}
+function copyRegText(){navigator.clipboard.writeText(getRegText()).then(function(){alert("✅!")})}
+function downloadSlip(){if(typeof html2canvas!=="undefined"){html2canvas(document.getElementById("regSlipContent"),{scale:2}).then(function(c){var a=document.createElement("a");a.download="Reg_"+lastReg.regNo+".jpg";a.href=c.toDataURL("image/jpeg",0.7);a.click()})}}
+var viewerGroup=localStorage.getItem("viewerGroup")||"ALL";
+function saveViewerGroup(){viewerGroup=(document.getElementById("viewerGroupInput").value||"").trim().toUpperCase()||"ALL";localStorage.setItem("viewerGroup",viewerGroup);document.getElementById("viewerGroupStatus").textContent=viewerGroup==="ALL"?"All":"Group: "+viewerGroup;applyBroadcastVisibility()}
+function applyBroadcastVisibility(){var bar=document.getElementById("broadcastBar");if(!data.broadcast){bar.classList.add("hidden");return}var g=(data.broadcastGroups||"ALL").toUpperCase();if(g==="ALL"||g.indexOf(viewerGroup)>=0){document.getElementById("broadcastText").textContent=data.broadcast;bar.classList.remove("hidden")}else{bar.classList.add("hidden")}}
+function sendBroadcast(){var m=document.getElementById("broadcastInput").value;if(!m){alert("Message!");return}data.broadcast=m;data.broadcastGroups=(document.getElementById("broadcastGroupsInput").value||"ALL").toUpperCase();saveData();applyBroadcastVisibility();alert("🔴 Sent!")}
+function stopBroadcast(){data.broadcast="";saveData();document.getElementById("broadcastBar").classList.add("hidden")}
+function toggleVideo(){data.videoEnabled=document.getElementById("videoToggle").checked;document.getElementById("videoSection").style.display=data.videoEnabled?"block":"none";saveData()}
+function toggleCustomVideoFullscreen(){var e=document.getElementById("videoMainContainer"),i=document.getElementById("videoMaxIcon");e.classList.toggle("video-overlay-mode");i.textContent=e.classList.contains("video-overlay-mode")?"✕":"⤢"}
+function saveVideoSettings(){var u=document.getElementById("videoUrlInput").value;if(!u)return;if(u.includes("watch?v="))u=u.replace("watch?v=","embed/");data.videoUrl=u;document.getElementById("videoFrame").src=u;saveData();alert("✅!")}
+function quickLive(t){var inp=document.getElementById("liveClassUrl"),ti=document.getElementById("liveClassTitleInput");inp.value=prompt(t+" URL:","")||"";ti.value=t+" Class";if(inp.value)startLiveClass()}
+function startLiveClass(){var u=document.getElementById("liveClassUrl").value.trim();if(!u){alert("URL!");return}var title=document.getElementById("liveClassTitleInput").value.trim()||"Live Class";data.liveClass={active:true,url:u,title:title};saveData();applyLiveClass();document.getElementById("liveClassStatus").classList.remove("hidden");alert("🔴 LIVE!")}
+function stopLiveClass(){data.liveClass={active:false,url:"",title:""};if(data.videoUrl)document.getElementById("videoFrame").src=data.videoUrl;document.getElementById("videoLiveBadge").classList.add("hidden");document.getElementById("videoStatusText").textContent="📺 Promotional Video";document.getElementById("liveClassStatus").classList.add("hidden");saveData();applyLiveClass();alert("⏹️ Stopped!")}
+function embedLiveInVideoBox(){if(!data.liveClass||!data.liveClass.url)return;var url=data.liveClass.url;if(url.includes("watch?v="))url=url.replace("watch?v=","embed/");document.getElementById("videoFrame").src=url;document.getElementById("videoLiveBadge").classList.remove("hidden");document.getElementById("videoStatusText").textContent="🔴 LIVE"}
+function applyLiveClass(){var b=document.getElementById("liveClassBanner");if(data.liveClass&&data.liveClass.active){b.classList.remove("hidden");document.getElementById("liveClassLink").href=data.liveClass.url;document.getElementById("liveClassTitle").textContent=data.liveClass.title;embedLiveInVideoBox()}else{b.classList.add("hidden");document.getElementById("videoLiveBadge").classList.add("hidden");document.getElementById("videoStatusText").textContent="📺 Promotional Video"}}
+function applySmsTemplate(t){var name=document.getElementById("smsTargetName").value||"Student";var txt="";if(t==="fee")txt="Assalam o Alaikum "+name+"!\n💰 Fee pending.\n📱 "+data.jazzCash;else if(t==="absent")txt="Assalam o Alaikum "+name+"!\n🚫 Aaj absent rahe.";else if(t==="late")txt="Assalam o Alaikum "+name+"!\n⏰ Aaj late aaye.";else if(t==="congrats")txt="Mubarak "+name+"! 🎉";else if(t==="exam")txt="Assalam o Alaikum "+name+"!\n📝 Exam: [Date]";document.getElementById("smsMessageText").value=txt}
+function sendSmsWhatsApp(){var t=document.getElementById("smsMessageText").value;if(t)window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
+function sendSmsEmail(){var t=document.getElementById("smsMessageText").value;if(t)window.open("mailto:?subject=Academy&body="+encodeURIComponent(t),"_blank")}
+function copySmsText(){navigator.clipboard.writeText(document.getElementById("smsMessageText").value).then(function(){alert("✅!")})}
+function smsToAnnouncement(){document.getElementById("superAnnounceInput").value=document.getElementById("smsMessageText").value;alert("📢 Copied!")}
+function saveSuperAnnouncement(){var txt=document.getElementById("superAnnounceInput").value.trim();if(!txt){alert("Text!");return}data.superAnnounce={text:txt,enabled:true,speakInterval:parseInt(document.getElementById("superAnnounceSpeakInterval").value)||0,duration:parseInt(document.getElementById("superAnnounceDuration").value)||0,voiceLang:document.getElementById("superAnnounceVoiceLang").value||"ur-PK",createdAt:new Date().toISOString()};saveData();applySuperAnnouncement();speakText(txt,data.superAnnounce.voiceLang);alert("📢 ACTIVE!")}
+function stopSuperAnnouncement(){data.superAnnounce={text:"",enabled:false};if(superSpeakTimer){clearInterval(superSpeakTimer);superSpeakTimer=null}if(window.speechSynthesis)window.speechSynthesis.cancel();saveData();applySuperAnnouncement()}
+function applySuperAnnouncement(){var bar=document.getElementById("superAnnounceBar"),txt=document.getElementById("superAnnounceText"),ri=document.getElementById("superAnnounceRepeatIcon");if(superSpeakTimer){clearInterval(superSpeakTimer);superSpeakTimer=null}if(!data.superAnnounce||!data.superAnnounce.enabled||!data.superAnnounce.text){bar.classList.add("hidden");return}txt.textContent=data.superAnnounce.text;bar.classList.remove("hidden");if(data.superAnnounce.speakInterval>0){ri.classList.remove("hidden");superSpeakTimer=setInterval(function(){speakText(data.superAnnounce.text,data.superAnnounce.voiceLang)},data.superAnnounce.speakInterval*60000)}else{ri.classList.add("hidden")}}
+function toggleSuperSpeaker(){if(window.speechSynthesis&&window.speechSynthesis.speaking)window.speechSynthesis.cancel();else if(data.superAnnounce&&data.superAnnounce.text)speakText(data.superAnnounce.text,data.superAnnounce.voiceLang||"ur-PK")}
+function openGlobalSpeaker(){document.getElementById("globalSpeakerModal").classList.remove("hidden");document.getElementById("globalSpeakerModal").classList.add("flex")}
+function closeGlobalSpeaker(){document.getElementById("globalSpeakerModal").classList.add("hidden")}
+function sendGlobalSpeak(){var txt=document.getElementById("globalSpeakText").value.trim();if(!txt){alert("Message!");return}var lang=document.getElementById("globalSpeakLang").value;var rep=parseInt(document.getElementById("globalSpeakRepeat").value)||0;data.globalSpeak={text:txt,lang:lang,repeat:rep,active:true};saveData();speakText(txt,lang);if(globalSpeakTimer)clearInterval(globalSpeakTimer);if(rep>0)globalSpeakTimer=setInterval(function(){speakText(txt,lang)},rep*60000);alert("🔊 Sent!")}
+function stopGlobalSpeak(){data.globalSpeak={text:"",lang:"ur-PK",repeat:0,active:false};if(globalSpeakTimer){clearInterval(globalSpeakTimer);globalSpeakTimer=null}if(window.speechSynthesis)window.speechSynthesis.cancel();saveData()}
+function addMarquee(){var t=document.getElementById("newMarqueeText").value;if(!t)return;data.marquees.push({id:Date.now(),text:t,speed:document.getElementById("marqueeSpeed").value||"20",bg:document.getElementById("marqueeBg").value,enabled:true});document.getElementById("newMarqueeText").value="";saveData();renderMarquees();loadMarqueeList()}
+function renderMarquees(){var c1=document.getElementById("marqueeContainer1"),c2=document.getElementById("marqueeContainer2");c1.innerHTML="";c2.innerHTML="";if(!data.marquees)return;data.marquees.forEach(function(m,i){if(!m.enabled)return;var d=document.createElement("div");d.className=m.bg+" text-white py-2 overflow-hidden";d.innerHTML='<div class="animate-marquee whitespace-nowrap inline-block" style="--speed:'+m.speed+'s"><span class="mx-8 font-bold">'+m.text+'</span><span class="mx-8 font-bold">'+m.text+'</span></div>';if(i<2)c1.appendChild(d);else c2.appendChild(d)})}
+function loadMarqueeList(){var el=document.getElementById("marqueeList");if(!el)return;el.innerHTML=(data.marquees||[]).map(function(m,i){return'<div class="flex items-center gap-2 bg-gray-100 p-2 rounded"><span class="flex-1 text-sm truncate">'+m.text+'</span><button onclick="deleteMarquee('+i+')" class="px-2 py-1 rounded text-xs bg-red-500 text-white">🗑</button></div>'}).join("")}
+function deleteMarquee(i){data.marquees.splice(i,1);saveData();renderMarquees();loadMarqueeList()}
+function savePaymentNumbers(){data.jazzCash=document.getElementById("jazzCashNumber").value;data.easypaisa=document.getElementById("easypaisaNumber").value;data.jazzCashName=document.getElementById("jazzCashNameInput").value;data.easypaisaName=document.getElementById("easypaisaNameInput").value;document.getElementById("jazzNum").textContent=data.jazzCash;document.getElementById("easyNum").textContent=data.easypaisa;saveData();alert("✅!")}
+function loadStudentTable(){var tb=document.getElementById("studentTableBody");var p=data.students?data.students.filter(function(s){return s.feePaid}).length:0;var fs=document.getElementById("feeStats");if(fs)fs.textContent=data.students&&data.students.length?"✅"+p+" | ❌"+(data.students.length-p):"-";if(!data.students||!data.students.length){tb.innerHTML='<tr><td colspan="4" class="p-8 text-center text-gray-500">No students</td></tr>';return}tb.innerHTML=data.students.map(function(s,i){return'<tr class="border-b hover:bg-gray-50"><td class="p-3"><b>'+s.name+'</b><p class="text-xs text-gray-500">📱'+s.phone+'</p></td><td class="p-3 text-sm">'+s.course+'</td><td class="p-3"><button onclick="toggleFee('+i+')" class="px-3 py-1 rounded-lg text-xs font-bold '+(s.feePaid?"fee-paid":"fee-unpaid")+'">'+(s.feePaid?"✅":"❌")+'</button></td><td class="p-3"><div class="flex gap-1"><button onclick="generateDiplomaFor('+i+')" class="bg-yellow-100 text-yellow-700 p-1.5 rounded text-xs">🏆</button><button onclick="generateIdCardFor('+i+')" class="bg-blue-100 text-blue-700 p-1.5 rounded text-xs">🪪</button><button onclick="sendFeeReminder('+i+')" class="bg-red-100 text-red-700 p-1.5 rounded text-xs">💰</button><button onclick="deleteStudent('+i+')" class="bg-gray-100 text-gray-700 p-1.5 rounded text-xs">🗑</button></div></td></tr>'}).join("")}
+function toggleFee(i){data.students[i].feePaid=!data.students[i].feePaid;saveData();loadStudentTable()}
+function deleteStudent(i){if(confirm("Delete?")){data.students.splice(i,1);saveData();loadStudentTable()}}
+function filterStudents(){var q=document.getElementById("studentSearch").value.toLowerCase();document.querySelectorAll("#studentTableBody tr").forEach(function(r){r.style.display=r.textContent.toLowerCase().includes(q)?"":"none"})}
+function exportStudents(){var c="Name,Father,Phone,Course,Payment,Date,RegNo,FeePaid\n";(data.students||[]).forEach(function(s){c+='"'+s.name+'","'+s.father+'","'+s.phone+'","'+s.course+'","'+s.payment+'","'+s.date+'","'+(s.regNo||"")+'","'+(s.feePaid?"Yes":"No")+'"\n'});var b=new Blob([c],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="students.csv";a.click()}
+function sendFeeReminder(i){var s=data.students[i];window.open("https://wa.me/92"+s.phone.replace(/^0/,"")+"?text="+encodeURIComponent("Fee pending: "+s.name),"_blank")}
+function generateDiplomaFor(i){var s=data.students[i];document.getElementById("dipStudentName").value=s.name;document.getElementById("dipFatherName").value=s.father;document.getElementById("dipCourse").value=s.course;openDiplomaGenerator()}
+function generateIdCardFor(i){var s=data.students[i];document.getElementById("idCardName").value=s.name;document.getElementById("idCardFather").value=s.father;document.getElementById("idCardCourse").value=s.course;document.getElementById("idCardPhone").value=s.phone;updateIdCardPreview();openIdCardGenerator()}
+function openDiplomaGenerator(){document.getElementById("diplomaModal").classList.remove("hidden");document.getElementById("dipDate").valueAsDate=new Date();updateDiplomaPreview()}
+function closeDiplomaGenerator(){document.getElementById("diplomaModal").classList.add("hidden")}
+function setDiplomaTemplate(t){document.getElementById("diplomaPreview").className="diploma-template diploma-"+t+" text-center"}
+function updateDiplomaPreview(){var pn=document.getElementById("prevName"),pf=document.getElementById("prevFather"),pc=document.getElementById("prevCourse"),pd=document.getElementById("prevDuration"),pg=document.getElementById("prevGrade"),pr=document.getElementById("prevRegNo"),pdt=document.getElementById("prevDate");if(pn)pn.textContent=document.getElementById("dipStudentName").value||"Student";if(pf)pf.textContent=document.getElementById("dipFatherName").value||"Father";if(pc)pc.textContent=document.getElementById("dipCourse").value;if(pd)pd.textContent=document.getElementById("dipDuration").value;if(pg)pg.textContent=document.getElementById("dipGrade").value;if(pr)pr.textContent=document.getElementById("dipRegNo").value;var d=document.getElementById("dipDate").value;if(pdt)pdt.textContent=d?new Date(d).toLocaleDateString("en-PK"):"--";var tc=document.getElementById("dipTextColor").value;if(pn){pn.style.color=tc;pn.style.borderColor=tc}}
+function downloadDiploma(){var n=document.getElementById("dipStudentName").value;if(!n){alert("Name!");return}if(typeof html2canvas!=="undefined"){html2canvas(document.getElementById("diplomaPreview"),{scale:2}).then(function(c){var a=document.createElement("a");a.download="Diploma_"+n+".jpg";a.href=c.toDataURL("image/jpeg",0.7);a.click()})}}
+function openIdCardGenerator(){document.getElementById("idCardModal").classList.remove("hidden")}
+function closeIdCardGenerator(){document.getElementById("idCardModal").classList.add("hidden")}
+function previewIdCardPhoto(inp){if(inp.files&&inp.files[0]){var r=new FileReader();r.onload=function(e){document.getElementById("idCardPhotoPreview").src=e.target.result;document.getElementById("idCardPhotoPreview").classList.remove("hidden");document.getElementById("idCardPhotoIcon").classList.add("hidden");document.getElementById("idPhotoBox").innerHTML='<img src="'+e.target.result+'" class="w-full h-full object-cover rounded-xl">'};r.readAsDataURL(inp.files[0])}}
+function updateIdCardPreview(){document.getElementById("idPrevName").textContent=document.getElementById("idCardName").value||"Name";document.getElementById("idPrevFather").textContent=document.getElementById("idCardFather").value||"Father";document.getElementById("idPrevCourse").textContent=document.getElementById("idCardCourse").value;document.getElementById("idPrevReg").textContent=document.getElementById("idCardRegNo").value||"ALM-001";document.getElementById("idPrevPhone").textContent=document.getElementById("idCardPhone").value||"03027822058"}
+function downloadIdCard(){var n=document.getElementById("idCardName").value;if(!n){alert("Name!");return}if(typeof html2canvas!=="undefined"){html2canvas(document.getElementById("idCardPreview"),{scale:2}).then(function(c){var a=document.createElement("a");a.download="ID_"+n+".jpg";a.href=c.toDataURL("image/jpeg",0.7);a.click()})}}
+function savePromotionSettings(){data.topPromo.text1=document.getElementById("topPromoText1Input").value||data.topPromo.text1;data.topPromo.text2=document.getElementById("topPromoText2Input").value||data.topPromo.text2;saveData();document.getElementById("topPromoText1").textContent=data.topPromo.text1;document.getElementById("topPromoText2").textContent=data.topPromo.text2;alert("✅!")}
+function saveDeploySettings(){data.style={headerColor:document.getElementById("deployHeaderColor").value,bodyBg:document.getElementById("deployBodyBg").value,footerBg:document.getElementById("deployFooterBg").value,academyName:document.getElementById("deployAcademyName").value,tagline:document.getElementById("deployTagline").value,phone:document.getElementById("deployPhone").value,instructor:document.getElementById("deployInstructor").value,address:document.getElementById("deployAddress").value};saveData();applyDynamicStyle();alert("🚀 LIVE!")}
+function applyDynamicStyle(){var s=data.style||{};var h=document.getElementById("mainHeader");if(s.headerColor&&h){h.style.background=s.headerColor;h.style.animation="none"}if(s.bodyBg)document.body.style.backgroundColor=s.bodyBg;var f=document.getElementById("mainFooter");if(s.footerBg&&f)f.style.backgroundColor=s.footerBg;if(s.academyName)document.getElementById("academyName").textContent=s.academyName;if(s.tagline)document.getElementById("academyTagline").textContent=s.tagline;if(s.phone)document.getElementById("phoneNumber").textContent="📞 "+s.phone;if(s.instructor)document.getElementById("instructorName").textContent="👨‍🏫 Instructor: "+s.instructor;if(s.address)document.getElementById("addressText").textContent="📍 "+s.address}
+function addQuickEvent(t){var tpl=quickEventTemplates[t]||quickEventTemplates.custom;document.getElementById("eventFormArea").classList.remove("hidden");document.getElementById("eventTitle").value=tpl.title||"";document.getElementById("eventContent").value=tpl.content||"";document.getElementById("eventBgColor").value=tpl.bg||"#1e40af";document.getElementById("eventTextColor").value=tpl.textColor||"#ffffff";document.getElementById("eventMarquee").checked=!!tpl.marquee;document.getElementById("eventUrdu").checked=!!tpl.urdu;if(t==="custom")document.getElementById("eventTitle").focus()}
+function saveEvent(){var title=document.getElementById("eventTitle").value.trim();if(!title){alert("Title!");return}if(!data.events)data.events=[];data.events.push({id:Date.now(),title:title,icon:document.getElementById("eventIcon").value||"🎉",content:document.getElementById("eventContent").value.trim(),bg:document.getElementById("eventBgColor").value,textColor:document.getElementById("eventTextColor").value,hasMarquee:document.getElementById("eventMarquee").checked,isUrdu:document.getElementById("eventUrdu").checked,enabled:true});document.getElementById("eventFormArea").classList.add("hidden");saveData();renderEventCards();loadEventsList();alert("🎉 Added!")}
+function renderEventCards(){var c=document.getElementById("dynamicSectionsContainer");if(!c)return;c.innerHTML="";(data.events||[]).forEach(function(ev){if(!ev.enabled)return;var d=document.createElement("div");d.className="py-4 px-4";var rtl=ev.isUrdu?' dir="rtl" style="text-align:right;font-family:Noto Nastaliq Urdu,serif"':'';d.innerHTML='<div class="container mx-auto max-w-3xl"><div class="rounded-3xl shadow-2xl overflow-hidden border-2" style="border-color:'+ev.bg+'"><div class="p-6 text-center" style="background:'+ev.bg+';color:'+ev.textColor+'"'+rtl+'><div class="text-5xl mb-3">'+ev.icon+'</div><h2 class="text-2xl font-bold mb-2">'+ev.title+'</h2><p class="bg-white/10 rounded-2xl p-4">'+ev.content+'</p></div></div></div>';c.appendChild(d)});(data.customPages||[]).forEach(function(p){if(!p.enabled)return;var d=document.createElement("div");d.className="py-4 px-4";d.innerHTML='<div class="container mx-auto max-w-2xl"><div class="rounded-3xl shadow-xl overflow-hidden border-t-4" style="border-color:'+p.bg+'"><div class="p-6 text-center" style="background:'+p.bg+';color:'+p.textColor+'"><span class="text-4xl">'+p.icon+'</span><h3 class="text-2xl font-bold mt-2">'+p.title+'</h3></div><div class="bg-white p-5"><p class="text-gray-700">'+p.content+'</p></div></div></div>';c.appendChild(d)});(data.dynamicSections||[]).forEach(function(s){if(!s.enabled)return;var d=document.createElement("div");d.className="py-6 px-4 text-center";d.style.backgroundColor=s.bg;d.style.color=s.textColor;d.innerHTML='<div class="container mx-auto"><h2 class="'+(s.fontSize||"text-lg")+' font-bold mb-2">'+s.title+'</h2><p class="text-lg">'+s.content+'</p></div>';c.appendChild(d)})}
+function loadEventsList(){var el=document.getElementById("eventsList");if(!el)return;el.innerHTML=(data.events||[]).map(function(ev,i){return'<div class="flex items-center gap-2 bg-white/10 p-2 rounded"><span>'+ev.icon+'</span><span class="flex-1 text-sm truncate text-white">'+ev.title+'</span><button onclick="toggleEvent('+i+')" class="px-2 py-1 rounded text-xs '+(ev.enabled?"bg-yellow-500":"bg-green-500")+' text-white">'+(ev.enabled?"⏸":"▶")+'</button><button onclick="deleteEvent('+i+')" class="px-2 py-1 rounded text-xs bg-red-500 text-white">🗑</button></div>'}).join("")}
+function toggleEvent(i){data.events[i].enabled=!data.events[i].enabled;saveData();renderEventCards();loadEventsList()}
+function deleteEvent(i){data.events.splice(i,1);saveData();renderEventCards();loadEventsList()}
+function addCustomPage(){var t=document.getElementById("customPageTitle").value.trim();if(!t){alert("Title!");return}if(!data.customPages)data.customPages=[];data.customPages.push({id:Date.now(),title:t,icon:document.getElementById("customPageIcon").value||"📋",content:document.getElementById("customPageContent").value.trim(),bg:document.getElementById("customPageBg").value,textColor:document.getElementById("customPageTextColor").value,style:document.getElementById("customPageStyle").value||"card",hasMarquee:document.getElementById("customPageMarquee").checked,enabled:true});document.getElementById("customPageTitle").value="";document.getElementById("customPageContent").value="";saveData();renderEventCards();loadCustomPagesList();alert("📄 Added!")}
+function loadCustomPagesList(){var el=document.getElementById("customPagesList");if(!el)return;el.innerHTML=(data.customPages||[]).map(function(p,i){return'<div class="flex items-center gap-2 bg-white/10 p-2 rounded"><span>'+p.icon+'</span><span class="flex-1 text-sm truncate text-white">'+p.title+'</span><button onclick="toggleCustomPage('+i+')" class="px-2 py-1 rounded text-xs '+(p.enabled?"bg-yellow-500":"bg-green-500")+' text-white">'+(p.enabled?"⏸":"▶")+'</button><button onclick="deleteCustomPage('+i+')" class="px-2 py-1 rounded text-xs bg-red-500 text-white">🗑</button></div>'}).join("")}
+function toggleCustomPage(i){data.customPages[i].enabled=!data.customPages[i].enabled;saveData();renderEventCards();loadCustomPagesList()}
+function deleteCustomPage(i){data.customPages.splice(i,1);saveData();renderEventCards();loadCustomPagesList()}
+function addDynField(){var t=document.getElementById("dynFieldTitle").value.trim();if(!t)return;if(!data.dynamicSections)data.dynamicSections=[];data.dynamicSections.push({id:Date.now(),title:t,content:document.getElementById("dynFieldContent").value.trim(),bg:document.getElementById("dynFieldBg").value,textColor:document.getElementById("dynFieldTextColor").value,fontSize:document.getElementById("dynFieldFontSize").value,enabled:true});document.getElementById("dynFieldTitle").value="";document.getElementById("dynFieldContent").value="";saveData();renderEventCards();loadDynFieldList()}
+function loadDynFieldList(){var el=document.getElementById("dynFieldList");if(!el)return;el.innerHTML=(data.dynamicSections||[]).map(function(s,i){return'<div class="flex items-center gap-2 bg-white/10 p-2 rounded"><span class="flex-1 text-sm truncate text-white">'+s.title+'</span><button onclick="deleteDynField('+i+')" class="px-2 py-1 rounded text-xs bg-red-500 text-white">🗑</button></div>'}).join("")}
+function deleteDynField(i){data.dynamicSections.splice(i,1);saveData();renderEventCards();loadDynFieldList()}
+function addCustomerFeed(text,pos){if(!data.customerFeeds)data.customerFeeds=[];data.customerFeeds.push({id:Date.now(),text:text||"Notice",position:pos||"top",icon:"📌",bgClass:"bg-amber-600",textColor:"#fff"});saveData();renderLayoutFromSettings()}
+function renderLayoutFromSettings(){try{var l=data.layout||{};var h=document.getElementById("mainHeader"),v=document.getElementById("videoSection"),f=document.getElementById("mainFooter");if(h)h.style.display=l.showHeader!==false?"block":"none";if(v)v.style.display=l.showVideo!==false?"block":"none";if(f)f.style.display=l.showFooter!==false?"block":"none";var top=document.getElementById("customerFeedTop"),bot=document.getElementById("customerFeedBottom");if(top)top.innerHTML="";if(bot)bot.innerHTML="";(data.customerFeeds||[]).forEach(function(cf){var box=document.createElement("div");box.className="w-full text-center py-2 px-4 bg-amber-600 text-white";box.innerHTML='<span class="font-semibold text-sm">'+cf.text+'</span>';if(cf.position==="top"&&top)top.appendChild(box);else if(bot)bot.appendChild(box)})}catch(e){}}
+function toggleRamadanCalendar(){var sec=document.getElementById("ramadanSection"),btn=document.getElementById("ramadanToggleIcon"),txt=document.getElementById("ramadanToggleText");if(sec.classList.contains("hidden")){sec.classList.remove("hidden");if(btn)btn.textContent="🙈";if(txt)txt.textContent="Hide Calendar";data.ramadanVisible=true}else{sec.classList.add("hidden");if(btn)btn.textContent="👁️";if(txt)txt.textContent="Show Calendar";data.ramadanVisible=false}saveData()}
+function toggleRamadanFromDeploy(){data.ramadanVisible=document.getElementById("ramadanToggleDeploy").checked;saveData();applyRamadanVisibility()}
+function applyRamadanVisibility(){var sec=document.getElementById("ramadanSection"),btn=document.getElementById("ramadanToggleIcon"),txt=document.getElementById("ramadanToggleText"),cb=document.getElementById("ramadanToggleDeploy");if(data.ramadanVisible){if(sec)sec.classList.remove("hidden");if(btn)btn.textContent="🙈";if(txt)txt.textContent="Hide Calendar"}else{if(sec)sec.classList.add("hidden");if(btn)btn.textContent="👁️";if(txt)txt.textContent="Show Calendar"}if(cb)cb.checked=!!data.ramadanVisible}
+function toggleNoticeBoard(){var c=document.getElementById("noticeBoardContent"),i=document.getElementById("noticeToggleIcon");if(c.classList.contains("hidden")){c.classList.remove("hidden");i.textContent="▲"}else{c.classList.add("hidden");i.textContent="▼"}}
+function addNotice(){var title=document.getElementById("noticeTitle").value.trim();var content=document.getElementById("noticeContent").value.trim();if(!title){alert("Title!");return}if(!data.notices)data.notices=[];data.notices.unshift({id:Date.now(),title:title,content:content,type:document.getElementById("noticeType").value||"normal",date:new Date().toLocaleString("en-PK")});document.getElementById("noticeTitle").value="";document.getElementById("noticeContent").value="";saveData();renderNotices();loadNoticeListAdmin();alert("📋 Added!")}
+function renderNotices(){var list=document.getElementById("noticeList"),noN=document.getElementById("noNotices");if(!data.notices||!data.notices.length){if(list)list.innerHTML="";if(noN)noN.classList.remove("hidden");return}if(noN)noN.classList.add("hidden");var colors={urgent:"bg-red-500",important:"bg-yellow-500",info:"bg-blue-500",normal:"bg-green-500"};var icons={urgent:"🔴",important:"🟡",info:"🔵",normal:"🟢"};if(list)list.innerHTML=data.notices.map(function(n){return'<div class="'+(colors[n.type]||"bg-green-500")+' text-white rounded-xl p-3"><div class="flex items-center gap-2 mb-1"><span class="text-lg">'+(icons[n.type]||"🟢")+'</span><h4 class="font-bold flex-1">'+n.title+'</h4><span class="text-xs opacity-70">'+n.date+'</span></div><p class="text-sm opacity-90">'+n.content+'</p></div>'}).join("")}
+function loadNoticeListAdmin(){var el=document.getElementById("noticeListAdmin");if(!el)return;el.innerHTML=(data.notices||[]).map(function(n,i){return'<div class="flex items-center gap-2 bg-gray-100 p-2 rounded"><span class="flex-1 text-sm truncate">'+n.title+'</span><button onclick="deleteNotice('+i+')" class="px-2 py-1 rounded text-xs bg-red-500 text-white">🗑</button></div>'}).join("")}
+function deleteNotice(i){data.notices.splice(i,1);saveData();renderNotices();loadNoticeListAdmin()}
+function applyNoticeTemplate(t){var title="",content="";if(t==="today"){title="📅 آج کا کام";content="آج کی کلاس..."}else if(t==="exam"){title="📝 امتحان کا اعلان";content="امتحان کی تاریخ..."}else if(t==="fee"){title="💰 فیس یاد دہانی";content="فیس جمع کروائیں"}else if(t==="holiday"){title="🎉 چھٹی کا اعلان";content="کل چھٹی ہے"}else if(t==="course"){title="📚 نیا کورس";content="نیا کورس شروع"}else if(t==="time"){title="⏰ ٹائمنگ تبدیلی";content="نئی ٹائمنگ..."}else if(t==="result"){title="🏆 نتائج";content="نتائج کا اعلان"}document.getElementById("noticeTitle").value=title;document.getElementById("noticeContent").value=content}
+function toggleAIBrowser(){var c=document.getElementById("aiBrowserContent"),i=document.getElementById("browserToggleIcon");if(c.classList.contains("hidden")){c.classList.remove("hidden");i.textContent="▲"}else{c.classList.add("hidden");i.textContent="▼"}}
+function switchBrowserTab(tab){document.getElementById("browserSearchPanel").classList.add("hidden");document.getElementById("browserYTPanel").classList.add("hidden");document.getElementById("browserBrowsePanel").classList.add("hidden");document.getElementById("browserTabSearch").className="flex-1 py-2 rounded-t-xl font-bold text-sm bg-white/20 text-white/70";document.getElementById("browserTabYT").className="flex-1 py-2 rounded-t-xl font-bold text-sm bg-white/20 text-white/70";document.getElementById("browserTabBrowse").className="flex-1 py-2 rounded-t-xl font-bold text-sm bg-white/20 text-white/70";if(tab==="search"){document.getElementById("browserSearchPanel").classList.remove("hidden");document.getElementById("browserTabSearch").className="flex-1 py-2 rounded-t-xl font-bold text-sm bg-blue-600 text-white"}else if(tab==="youtube"){document.getElementById("browserYTPanel").classList.remove("hidden");document.getElementById("browserTabYT").className="flex-1 py-2 rounded-t-xl font-bold text-sm bg-red-600 text-white"}else{document.getElementById("browserBrowsePanel").classList.remove("hidden");document.getElementById("browserTabBrowse").className="flex-1 py-2 rounded-t-xl font-bold text-sm bg-indigo-600 text-white"}}
+function browserSearch(){var q=document.getElementById("browserSearchInput").value.trim();if(!q)return;document.getElementById("browserFrame").src="https://duckduckgo.com/?q="+encodeURIComponent(q);document.getElementById("browserTitle").textContent="🔍 "+q;switchBrowserTab("search")}
+function browserQuickSearch(q){document.getElementById("browserSearchInput").value=q;browserSearch()}
+function browserRefresh(){var f=document.getElementById("browserFrame");if(f.src&&f.src!=="about:blank")f.src=f.src}
+function browserOpenNew(){var f=document.getElementById("browserFrame");if(f.src&&f.src!=="about:blank")window.open(f.src,"_blank")}
+function browseUrl(){var u=document.getElementById("browseUrlInput").value.trim();if(!u)return;if(!u.startsWith("http"))u="https://"+u;document.getElementById("browseFrame").src=u}
+function ytSearch(){var q=document.getElementById("ytSearchInput").value.trim();if(!q)return;var results=document.getElementById("ytResults");results.innerHTML='<div class="col-span-4 text-center text-white py-4"><div class="animate-pulse text-2xl">🔍</div><p class="text-sm">Searching...</p></div>';fetch("https://inv.nadeko.net/api/v1/search?q="+encodeURIComponent(q)+"&type=video").then(function(r){return r.json()}).then(function(d){var vids=d.filter(function(v){return v.type==="video"}).slice(0,8);if(!vids.length){results.innerHTML='<p class="col-span-4 text-center text-white">No results</p>';return}results.innerHTML=vids.map(function(v){var thumb=v.videoThumbnails&&v.videoThumbnails.length?v.videoThumbnails[v.videoThumbnails.length>4?4:0].url:"";return'<div onclick="playYT(\''+v.videoId+'\')" class="cursor-pointer bg-white/10 rounded-xl overflow-hidden hover:bg-white/20 transition-all"><img src="'+thumb+'" class="w-full h-20 object-cover" onerror="this.style.display=\'none\'"><div class="p-2"><p class="text-white text-[10px] font-bold line-clamp-2 leading-tight">'+v.title+'</p><p class="text-white/50 text-[9px] mt-1">'+v.author+'</p></div></div>'}).join("")}).catch(function(){results.innerHTML='<p class="col-span-4 text-center text-white text-sm">Search failed. Try again.</p>'})}
+function ytQuickSearch(q){document.getElementById("ytSearchInput").value=q;ytSearch()}
+function playYT(id){document.getElementById("ytPlayer").src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1"}
+function downloadFullBackup(){var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ALMehria_Backup_"+new Date().toISOString().slice(0,10)+".json";a.click();alert("✅ Backup downloaded!")}
+function restoreFromBackup(input){if(!input.files||!input.files[0])return;var r=new FileReader();r.onload=function(e){try{data=JSON.parse(e.target.result);saveData();applyAllData();loadAdminData();alert("✅ Restored!")}catch(x){alert("❌ Invalid file")}};r.readAsText(input.files[0])}
+function saveSnapshot(n){localStorage.setItem("snapshot_"+n,JSON.stringify(data));alert("💾 Snapshot "+n+" saved!")}
+function loadSnapshot(n){var s=localStorage.getItem("snapshot_"+n);if(!s){alert("No snapshot "+n);return}try{data=JSON.parse(s);saveData();applyAllData();loadAdminData();alert("✅ Loaded!")}catch(e){alert("❌ Error")}}
+function updateBackupStats(){var el=document.getElementById("backupStats");if(el)el.innerHTML="<b>📊</b> Students: "+(data.students||[]).length+" | Notices: "+(data.notices||[]).length+" | Events: "+(data.events||[]).length+" | Marquees: "+(data.marquees||[]).length}
+function parseFirebaseConfigBox(){var txt=(document.getElementById("fbConfigBox").value||"").trim();if(!txt){alert("Config paste karein");return}function grab(re){var m=txt.match(re);return m&&m[1]?m[1].trim():""}var ak=grab(/apiKey\s*:\s*"([^"]+)"/)||grab(/"apiKey"\s*:\s*"([^"]+)"/);var du=grab(/databaseURL\s*:\s*"([^"]+)"/)||grab(/"databaseURL"\s*:\s*"([^"]+)"/);var pi=grab(/projectId\s*:\s*"([^"]+)"/)||grab(/"projectId"\s*:\s*"([^"]+)"/);if(ak)document.getElementById("fbApiKey").value=ak;if(du)document.getElementById("fbDbUrl").value=du;if(pi)document.getElementById("fbProjectId").value=pi;alert("✅ Fields filled!")}
+function connectFirebase(){var k=document.getElementById("fbApiKey").value.trim(),u=document.getElementById("fbDbUrl").value.trim(),p=document.getElementById("fbProjectId").value.trim();if(!k||!u){document.getElementById("fbStatus").textContent="❌ API Key + DB URL!";return}data.firebase={apiKey:k,dbUrl:u,projectId:p};localStorage.setItem("fbConfig",JSON.stringify(data.firebase));try{if(!firebase.apps.length)firebase.initializeApp({apiKey:k,databaseURL:u,projectId:p});firebaseDB=firebase.database();fbConnected=true;firebaseDB.ref("academyData").set(data);firebaseDB.ref("academyData").on("value",function(snap){if(snap.val()){var adminOpen=!document.getElementById("adminPanel").classList.contains("hidden");if(!adminOpen){data=snap.val();localStorage.setItem("academyData",JSON.stringify(data));applyAllData()}}});document.getElementById("fbLiveIndicator").classList.remove("hidden");document.getElementById("fbStatusBadge").classList.remove("hidden");document.getElementById("globalSpeakerBtn").classList.remove("hidden");document.getElementById("fbStatus").textContent="✅ Connected!"}catch(e){document.getElementById("fbStatus").textContent="❌ "+e.message}}
+function pushAllToFirebase(){if(!fbConnected){alert("Connect first!");return}firebaseDB.ref("academyData").set(data).then(function(){alert("✅ Pushed!")})}
+function clearRegSignature(){var c=document.getElementById("signatureCanvas");if(c){var ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height)}}
+function initSignatureCanvas(){var c=document.getElementById("signatureCanvas");if(!c)return;var ctx=c.getContext("2d"),drawing=false,last={x:0,y:0};var rect=c.getBoundingClientRect();c.width=rect.width;c.height=rect.height;ctx.lineWidth=2;ctx.lineCap="round";ctx.strokeStyle="#111";function pos(e){var r=c.getBoundingClientRect();return e.touches?{x:e.touches[0].clientX-r.left,y:e.touches[0].clientY-r.top}:{x:e.clientX-r.left,y:e.clientY-r.top}}
+c.addEventListener("mousedown",function(e){drawing=true;last=pos(e)});c.addEventListener("mousemove",function(e){if(!drawing)return;var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});window.addEventListener("mouseup",function(){drawing=false});c.addEventListener("touchstart",function(e){drawing=true;last=pos(e)},{passive:true});c.addEventListener("touchmove",function(e){if(!drawing)return;e.preventDefault();var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p},{passive:false});c.addEventListener("touchend",function(){drawing=false})}
+function initRamadanCalendar(){var rd=[{r:1,d:"17 Feb",m:1,dy:"Tue",s:"5:38",i:"5:52"},{r:2,d:"18 Feb",m:1,dy:"Wed",s:"5:37",i:"5:53"},{r:3,d:"19 Feb",m:1,dy:"Thu",s:"5:36",i:"5:54"},{r:4,d:"20 Feb",m:1,dy:"Fri",s:"5:35",i:"5:55"},{r:5,d:"21 Feb",m:1,dy:"Sat",s:"5:34",i:"5:55"},{r:6,d:"22 Feb",m:1,dy:"Sun",s:"5:33",i:"5:56"},{r:7,d:"23 Feb",m:1,dy:"Mon",s:"5:32",i:"5:57"},{r:8,d:"24 Feb",m:1,dy:"Tue",s:"5:31",i:"5:58"},{r:9,d:"25 Feb",m:1,dy:"Wed",s:"5:30",i:"5:58"},{r:10,d:"26 Feb",m:1,dy:"Thu",s:"5:29",i:"5:59"},{r:11,d:"27 Feb",m:1,dy:"Fri",s:"5:28",i:"6:00"},{r:12,d:"28 Feb",m:1,dy:"Sat",s:"5:27",i:"6:01"},{r:13,d:"1 Mar",m:2,dy:"Sun",s:"5:25",i:"6:01"},{r:14,d:"2 Mar",m:2,dy:"Mon",s:"5:24",i:"6:02"},{r:15,d:"3 Mar",m:2,dy:"Tue",s:"5:23",i:"6:03"},{r:16,d:"4 Mar",m:2,dy:"Wed",s:"5:22",i:"6:04"},{r:17,d:"5 Mar",m:2,dy:"Thu",s:"5:20",i:"6:04"},{r:18,d:"6 Mar",m:2,dy:"Fri",s:"5:19",i:"6:05"},{r:19,d:"7 Mar",m:2,dy:"Sat",s:"5:18",i:"6:06"},{r:20,d:"8 Mar",m:2,dy:"Sun",s:"5:16",i:"6:07"},{r:21,d:"9 Mar",m:2,dy:"Mon",s:"5:15",i:"6:07"},{r:22,d:"10 Mar",m:2,dy:"Tue",s:"5:14",i:"6:08"},{r:23,d:"11 Mar",m:2,dy:"Wed",s:"5:12",i:"6:09"},{r:24,d:"12 Mar",m:2,dy:"Thu",s:"5:11",i:"6:09"},{r:25,d:"13 Mar",m:2,dy:"Fri",s:"5:10",i:"6:10"},{r:26,d:"14 Mar",m:2,dy:"Sat",s:"5:08",i:"6:11"},{r:27,d:"15 Mar",m:2,dy:"Sun",s:"5:07",i:"6:12"},{r:28,d:"16 Mar",m:2,dy:"Mon",s:"5:06",i:"6:12"},{r:29,d:"17 Mar",m:2,dy:"Tue",s:"5:04",i:"6:13"},{r:30,d:"18 Mar",m:2,dy:"Wed",s:"5:03",i:"6:14"}];var tb=document.getElementById("ramadanTableBody");if(!tb)return;var today=new Date(),tm=today.getMonth(),td=today.getDate();tb.innerHTML="";rd.forEach(function(r){var dn=parseInt(r.d),isT=(tm===r.m&&td===dn);var sh=r.s.split(":"),ih=r.i.split(":");var sM=parseInt(sh[0])*60+parseInt(sh[1]),iM=parseInt(ih[0])*60+parseInt(ih[1]);if(iM<720)iM+=720;var diff=iM+720-sM,hrs=Math.floor(diff/60),mins=diff%60;var rc=isT?"bg-yellow-600/60 border-b-2 border-yellow-400":"bg-white/5 border-b border-white/10";if(isT){var te=document.getElementById("ramadanTodayDate");if(te)te.textContent=r.d+" 2026";var tr2=document.getElementById("ramadanTodayRoza");if(tr2)tr2.textContent="روزہ "+r.r;var ts=document.getElementById("ramadanTodaySehri");if(ts)ts.textContent=r.s+" AM";var ti=document.getElementById("ramadanTodayIftar");if(ti)ti.textContent=r.i+" PM";var th=document.getElementById("ramadanTodayHours");if(th)th.textContent=hrs+"h "+mins+"m"}var row=document.createElement("tr");row.className=rc;row.innerHTML='<td class="p-2 font-bold '+(isT?"text-yellow-300":"text-emerald-300")+'">'+r.r+'</td><td class="p-2 text-xs">'+r.d+' 2026</td><td class="p-2 text-xs">'+r.dy+'</td><td class="p-2 font-bold text-blue-200">'+r.s+' AM</td><td class="p-2 font-bold text-orange-200">'+r.i+' PM</td><td class="p-2 text-xs text-emerald-200">'+hrs+"h "+mins+"m</td>";tb.appendChild(row)})}
+function applyAllData(){renderMarquees();applyBroadcastVisibility();if(data.videoUrl){var f=document.getElementById("videoFrame");if(f&&f.src!==data.videoUrl)f.src=data.videoUrl}document.getElementById("videoSection").style.display=data.videoEnabled!==false?"block":"none";document.getElementById("jazzNum").textContent=data.jazzCash||"03027822058";document.getElementById("easyNum").textContent=data.easypaisa||"03027822058";document.getElementById("topPromoText1").textContent=data.topPromo?data.topPromo.text1:"";document.getElementById("topPromoText2").textContent=data.topPromo?data.topPromo.text2:"";applyLiveClass();applySuperAnnouncement();if(data.style)applyDynamicStyle();renderEventCards();renderLayoutFromSettings();renderNotices();applyRamadanVisibility()}
+function loadAdminData(){document.getElementById("videoToggle").checked=data.videoEnabled!==false;document.getElementById("videoUrlInput").value=data.videoUrl||"";document.getElementById("jazzCashNumber").value=data.jazzCash||"03027822058";document.getElementById("easypaisaNumber").value=data.easypaisa||"03027822058";document.getElementById("jazzCashNameInput").value=data.jazzCashName||"Kashif Ismail";document.getElementById("easypaisaNameInput").value=data.easypaisaName||"Kashif Ismail";document.getElementById("broadcastGroupsInput").value=data.broadcastGroups||"ALL";if(data.topPromo){document.getElementById("topPromoText1Input").value=data.topPromo.text1||"";document.getElementById("topPromoText2Input").value=data.topPromo.text2||""}if(data.superAnnounce){document.getElementById("superAnnounceInput").value=data.superAnnounce.text||""}if(data.liveClass){document.getElementById("liveClassUrl").value=data.liveClass.url||"";document.getElementById("liveClassTitleInput").value=data.liveClass.title||"";if(data.liveClass.active)document.getElementById("liveClassStatus").classList.remove("hidden")}if(data.style){document.getElementById("deployAcademyName").value=data.style.academyName||"AL-Mehria Computer Academy";document.getElementById("deployTagline").value=data.style.tagline||"Learn Technology, Build Future";document.getElementById("deployPhone").value=data.style.phone||"03027822058";document.getElementById("deployInstructor").value=data.style.instructor||"Kashif Ismail";document.getElementById("deployAddress").value=data.style.address||"Makhdoompur Pahoran"}if(data.firebase){document.getElementById("fbApiKey").value=data.firebase.apiKey||"";document.getElementById("fbDbUrl").value=data.firebase.dbUrl||"";document.getElementById("fbProjectId").value=data.firebase.projectId||""}try{var l=data.layout||{};document.getElementById("layoutHeader").checked=l.showHeader!==false;document.getElementById("layoutRamadan").checked=l.showRamadan!==false;document.getElementById("layoutVideo").checked=l.showVideo!==false;document.getElementById("layoutReg").checked=l.showRegistration!==false;document.getElementById("layoutCourses").checked=l.showCourses!==false;document.getElementById("layoutFooter").checked=l.showFooter!==false}catch(e){}var rcb=document.getElementById("ramadanToggleDeploy");if(rcb)rcb.checked=!!data.ramadanVisible;loadMarqueeList();loadStudentTable();loadDynFieldList();loadCustomPagesList();loadEventsList();loadNoticeListAdmin();updateBackupStats()}
+
+document.addEventListener("DOMContentLoaded",function(){var saved=localStorage.getItem("academyData");if(saved){try{data=JSON.parse(saved)}catch(e){}}document.getElementById("viewerGroupInput").value=viewerGroup;applyAllData();initVoice();startFontRotation();initSignatureCanvas();initRamadanCalendar();var fc=localStorage.getItem("fbConfig");if(fc){try{var fcc=JSON.parse(fc);if(fcc.apiKey&&fcc.dbUrl){data.firebase=fcc;setTimeout(function(){document.getElementById("fbApiKey").value=fcc.apiKey;document.getElementById("fbDbUrl").value=fcc.dbUrl;document.getElementById("fbProjectId").value=fcc.projectId||"";connectFirebase()},500)}}catch(e){}}var form=document.getElementById("registrationForm");if(form){form.addEventListener("submit",function(ev){ev.preventDefault();var p=document.querySelector('input[name="payment"]:checked');lastReg={name:document.getElementById("regName").value,father:document.getElementById("regFather").value,phone:document.getElementById("regPhone").value,course:document.getElementById("regCourse").value,address:document.getElementById("regAddress").value,payment:p?p.value:"None",date:new Date().toLocaleDateString("en-PK"),regNo:"ALM-"+Date.now().toString().slice(-6)};if(!data.students)data.students=[];data.students.push(lastReg);saveData();document.getElementById("regSlipContent").innerHTML='<div class="bg-white rounded-xl shadow-lg p-4 border-2 border-blue-200"><div class="text-center border-b pb-3 mb-3"><h4 class="text-xl font-bold text-blue-800">🎓 AL-Mehria Academy</h4></div><div class="space-y-2 text-sm"><p><b>👤</b> '+lastReg.name+'</p><p><b>👨</b> '+lastReg.father+'</p><p><b>📱</b> '+lastReg.phone+'</p><p><b>📚</b> '+lastReg.course+'</p><p><b>💰</b> '+lastReg.payment+'</p><p><b>📅</b> '+lastReg.date+'</p><p><b>🔢</b> '+lastReg.regNo+'</p></div></div>';document.getElementById("regSuccessModal").classList.remove("hidden");document.getElementById("regSuccessModal").classList.add("flex");form.reset();closeRegForm()})}});
+</script>
+</body>
+</html>
